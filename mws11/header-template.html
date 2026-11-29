@@ -309,7 +309,8 @@
     <a href="#examples">5. 확정 예시</a>
     <a href="#prompt-builder">6. 헤더 프롬프트</a>
     <a href="#postprocess">7. QR·분할</a>
-    <a href="#qa">8. 통합 QA</a>
+    <a href="#b5-pdf">8. B5 PDF 본문</a>
+    <a href="#qa">9. 통합 QA</a>
     <span style="color:var(--line)">|</span>
     <a href="index.html">← 확정 읽기 웹</a>
     <a href="characters.html">캐릭터 시트</a>
@@ -775,11 +776,99 @@ Panel 9 (Bottom-Right): Completely blank empty textured off-white cold-press wat
     </div>
   </section>
 
-  <!-- 8. 전 공정 통합 QA 체크리스트 -->
+  <!-- 8. B5 8페이지 PDF 본문 조판 확정 규격 -->
+  <section id="b5-pdf">
+    <div class="section-head">
+      <h2>8. B5 8페이지 PDF 본문 조판 확정 규격</h2>
+      <span class="sub">Stage 4 · <code>build_b5_pdf.py</code> · 절약 인쇄용 · 전 페이지 폰트 통일</span>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>확정 규격</th>
+            <th>세부 제작 원칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>용지 &amp; 제본 여백</strong></td>
+            <td><strong>B5 (<code>182 × 257 mm</code>)</strong></td>
+            <td>홀수 페이지 <strong>좌측 <code>7mm</code></strong> / 짝수 페이지 <strong>우측 <code>7mm</code></strong> 제본 여백 · 상·하·바깥쪽 <strong><code>0mm</code></strong> (1쪽 헤더·8쪽 스토리맵 풀블리드)</td>
+          </tr>
+          <tr>
+            <td><strong>인쇄 스타일</strong></td>
+            <td><strong>절약 인쇄용 (순백 바탕)</strong></td>
+            <td>배경 <code>#FFFFFF</code>, 얇은 테두리(<code>0.65pt</code>) 장면 카드, 핵심 표현은 컬러·흑백 모두 선명한 밑줄+연한 노랑 하이라이트</td>
+          </tr>
+          <tr>
+            <td><strong>폰트 크기 (전 페이지 고정)</strong></td>
+            <td>본문 <strong><code>16pt</code></strong> · 단어 <strong><code>10pt</code></strong> · 한글 <strong><code>8pt</code></strong></td>
+            <td>1~8쪽 전체 동일 폰트 통일 · 한글 뜻은 영단어보다 정확히 <code>2pt</code> 작게(<code>calc(var(--vocab-pt) - 2pt)</code>) 설정해 광학 균형 확보</td>
+          </tr>
+          <tr>
+            <td><strong>여백 최소화 방식</strong></td>
+            <td><strong>장면 삽화 크기 자동 최대화</strong></td>
+            <td>폰트는 <code>16pt</code>/<code>10pt</code>/<code>8pt</code>로 고정하고, 페이지별 남는 세로 공간에 맞춰 장면 삽화(<code>26mm ~ 72mm</code>)를 자동 확장</td>
+          </tr>
+          <tr>
+            <td><strong>단어·표현 정리 규칙</strong></td>
+            <td><strong>문단별 2개 이상 · 등장순 정렬</strong></td>
+            <td>모든 장면 카드 하단에 단어 2개 이상 직결 배치 · <strong>영어 본문 등장 순서대로 자동 정렬</strong> + 본문 <code>&lt;mark&gt;</code> 강조 1:1 연동</td>
+          </tr>
+          <tr>
+            <td><strong>8페이지 장면 배분</strong></td>
+            <td><strong>2파트(28장면) → 정확히 8쪽</strong></td>
+            <td>Part A (p.1–4): <code>3 / 4 / 4 / 3</code> (p.1 상단 1행 헤더, p.4 Reading Check)<br>Part B (p.5–8): <code>4 / 4 / 3 / 3</code> (p.5 Part B 배너, p.8 Reading Check + 2행 영문 스토리맵)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="preview-card" style="margin-bottom:0">
+        <div class="preview-head">
+          <span>확정 PDF 예시 — Page 1 (홀수쪽 · 좌측 7mm 제본)</span>
+          <span class="badge ok">16pt / 10pt / 8pt</span>
+        </div>
+        <div class="preview-body">
+          <img src="assets/headers/ch2_pdf_p01.png" alt="B5 PDF Page 1 Preview">
+        </div>
+      </div>
+      <div class="preview-card" style="margin-bottom:0">
+        <div class="preview-head">
+          <span>확정 PDF 예시 — Page 8 (짝수쪽 · 우측 7mm 제본)</span>
+          <span class="badge ok">Story Map 완결</span>
+        </div>
+        <div class="preview-body">
+          <img src="assets/headers/ch2_pdf_p08.png" alt="B5 PDF Page 8 Preview">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>원클릭 B5 8페이지 PDF 생성 명령 (<code>build_b5_pdf.py</code>)</strong></p>
+      <div class="code-block">python build_b5_pdf.py ^
+  --source "mws11/index.html" ^
+  --parts "3-1,3-2" ^
+  --header1 "mws11_ch3_page1_header.png" ^
+  --header2 "mws11_ch3_page8_infographic.png" ^
+  --out "MWS11_Ch3_B5_8p.pdf" ^
+  --preview-dir "pdf_previews"</div>
+      <p style="margin-bottom:0;font-size:14px;color:var(--muted)">
+        • 스크립트 위치: <code>assets/headers/build_b5_pdf.py</code> · Headless Chrome <code>@page { size: 182mm 257mm; margin: 0; }</code> 벡터 인쇄 출력<br>
+        • 실행 시 8페이지 PNG 미리보기가 함께 생성되어 전 페이지 넘침·잘림 여부를 즉시 육안 검수할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. 전 공정 통합 QA 체크리스트 -->
   <section id="qa">
     <div class="section-head">
-      <h2>8. 전 공정 최종 납품 QA 체크리스트</h2>
-      <span class="sub">Stage 1 (캐릭터 바이블) → Stage 2 (읽기 웹사이트) → Stage 3 (B5 헤더·스토리맵)</span>
+      <h2>9. 전 공정 최종 납품 QA 체크리스트</h2>
+      <span class="sub">Stage 1 (캐릭터 바이블) → Stage 2 (읽기 웹사이트) → Stage 3 (B5 헤더·스토리맵) → Stage 4 (B5 8p PDF)</span>
     </div>
     <ul class="checklist">
       <li><input type="checkbox"> <span><strong>[Stage 1] 3종 레퍼런스 시트 &amp; <code>characters.html</code> 확정:</strong> 원작 고증(체격·복장·소품·예외 설정)이 100% 반영된 3종 시트와 복사 가능한 마스터 프롬프트가 배포되었는가?</span></li>
@@ -788,6 +877,7 @@ Panel 9 (Bottom-Right): Completely blank empty textured off-white cold-press wat
       <li><input type="checkbox"> <span><strong>[Stage 3] 1행 파노라마 자연스러움:</strong> 좌·중·우 배경이 뚝뚝 끊기지 않고 한 장의 풍경으로 이어지며 책 표지와 QR 카드가 자연스럽게 녹아들었는가?</span></li>
       <li><input type="checkbox"> <span><strong>[Stage 3] 2행 일러스트 스토리맵 &amp; 영문 철자 100%:</strong> 딱딱한 PPT 카드가 아니라 그림·화살표·말풍선이 어우러진 영문 전용 스토리맵이며 오타·한글 혼입이 없는가?</span></li>
       <li><input type="checkbox"> <span><strong>[Stage 3] QR 코드 실스캔 확인:</strong> 교체된 세피아 QR 코드의 손그림 테두리가 안 잘렸으며, 휴대폰 카메라로 확정 읽기 웹의 해당 파트 첫 앵커가 즉시 열리는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 4] B5 8페이지 PDF 확정 규격 검수:</strong> 정확히 8쪽(<code>182×257mm</code>), 홀수 좌 <code>7mm</code>·짝수 우 <code>7mm</code> 제본 여백(나머지 <code>0mm</code>), 본문 <code>16pt</code>·단어 <code>10pt</code>·한글 <code>8pt</code> 통일, 페이지별 삽화 자동 확장, 문단별 단어 2개 이상 및 본문 등장순 정렬이 모두 맞는가?</span></li>
     </ul>
   </section>
 </main>

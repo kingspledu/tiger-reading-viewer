@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tiger Reading · 원서 스캔부터 삽화 리딩 웹사이트 배포까지 전 공정 제작 매뉴얼</title>
+  <style>
+    :root {
+      --bg: #faf5ec;
+      --surface: #fffdf9;
+      --surface-soft: #f1e8dc;
+      --ink: #2c2420;
+      --muted: #6e6259;
+      --accent: #a54524;
+      --accent-soft: #f6e4da;
+      --teal: #1f5c52;
+      --teal-soft: #e3f0ec;
+      --ok: #2b6e4e;
+      --ok-soft: #e4f3ea;
+      --warn: #9a5b13;
+      --warn-soft: #fbf0dc;
+      --line: #dfd2c2;
+      --code-bg: #241f1c;
+      --code-ink: #f7f1e8;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.72;
+    }
+    a { color: inherit; text-underline-offset: 4px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #faf5ecef;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px max(20px, calc((100vw - 1200px)/2));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      font-size: 13.5px;
+    }
+    header .brand { font-weight: 800; color: var(--accent); letter-spacing: -0.01em; }
+    header nav { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    header nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    header nav a:hover { color: var(--accent); }
+    .sep { color: var(--line); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 48px 24px 104px; }
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(30px, 4.6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 12px 0 18px;
+    }
+    .intro { max-width: 880px; font-size: 16.5px; color: var(--muted); margin: 0 0 32px; }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .step-tile {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 15px;
+      padding: 16px 18px;
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .step-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(44,36,32,.08); }
+    .step-tile.teal { border-top-color: var(--teal); }
+    .step-tile .num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .step-tile.teal .num { background: var(--teal-soft); color: var(--teal); }
+    .step-tile h3 { margin: 0 0 5px; font-size: 16.5px; }
+    .step-tile p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    section { margin-bottom: 70px; scroll-margin-top: 86px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { margin: 0; font-size: 25px; letter-spacing: -0.02em; }
+    .section-head .sub { font-size: 14px; color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: 0 6px 24px rgba(44, 36, 32, 0.05);
+    }
+    .card + .card { margin-top: 18px; }
+    .card h3 { margin: 0 0 12px; font-size: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+
+    .callout {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      margin: 0 0 20px;
+    }
+    .callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+    .callout.teal { background: var(--teal-soft); border-left-color: var(--teal); }
+    .callout strong { color: var(--ink); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #fdf9f2; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    ul.clean, ol.clean { margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 14.5px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .code-box {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid #3d3530;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.8px;
+      line-height: 1.6;
+    }
+    .code-box.tall { min-height: 290px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    button {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button:hover { background: var(--surface-soft); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: #8c371a; }
+    .status { font-size: 13px; font-weight: 700; color: var(--ok); }
+
+    .qa-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+    }
+    .checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .roadmap, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="brand">TIGER READING · 전 공정 표준 매뉴얼</span>
+  <nav>
+    <a href="#stage1">1. 스캔→마스터 JSON</a>
+    <a href="#stage2">2. 장면분할·단어장</a>
+    <a href="#stage3">3. 읽기 웹사이트</a>
+    <a href="#stage4">4. 캐릭터 바이블</a>
+    <a href="#stage5">5. 삽화 양산·QA</a>
+    <a href="#stage6">6. B5 헤더·배포</a>
+    <a href="#final-qa">최종 QA</a>
+    <span class="sep">|</span>
+    <a href="mws11/index.html">MWS11 읽기 웹</a>
+    <a href="mws11/characters.html">MWS11 캐릭터</a>
+    <a href="mws11/header-template.html">B5 헤더 빌더</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">COMPLETE END-TO-END PRODUCTION STANDARD · V1.0</div>
+  <h1>스캔 원서 분석 → 마스터 JSON →<br>단어정리 · 삽화 · 읽기 웹사이트 배포 매뉴얼</h1>
+  <p class="intro">
+    종이 원서 스캔 이미지 폴더 하나에서 출발해 <strong>① 무손실 마스터 JSON 구축</strong>,
+    <strong>② 2~3문장 장면 분할 및 한글·영영 단어장 정제</strong>,
+    <strong>③ 공식 읽기 웹사이트(<code>index.html</code>) 제작</strong>,
+    <strong>④ 캐릭터·배경 일관성 바이블(<code>characters.html</code>) 확정</strong>,
+    <strong>⑤ 전권 코믹+SFX 삽화 양산·검수·삽입</strong>,
+    <strong>⑥ B5 워크북 헤더·스토리맵 및 GitHub Pages 배포</strong>까지 모든 확정 규칙을 한 페이지에 정리한 공식 운영 매뉴얼입니다.
+  </p>
+
+  <!-- 6-Stage Interactive Roadmap -->
+  <div class="roadmap">
+    <a class="step-tile teal" href="#stage1">
+      <span class="num">STAGE 1 · SCAN-TO-JSON</span>
+      <h3>스캔 분석 → 마스터 JSON</h3>
+      <p>Gemini 직접 시각 판독(외부 OCR 금지), 10장 체크포인트 배치, 실제 쪽번호 기반 순서 복원</p>
+    </a>
+    <a class="step-tile teal" href="#stage2">
+      <span class="num">STAGE 2 · SCENE &amp; VOCAB</span>
+      <h3>장면 분할 · 한글+영영 단어장</h3>
+      <p>2~3문장=1장면 매니페스트 생성, 원문 오프셋 보존, 문맥 한글 뜻 + 쉬운 영영 풀이 정제</p>
+    </a>
+    <a class="step-tile teal" href="#stage3">
+      <span class="num">STAGE 3 · READING WEB</span>
+      <h3>공식 읽기 웹사이트 구축</h3>
+      <p>컨트롤바(목차·글자 14~50pt·다크모드), <code>&lt;mark&gt;</code> 툴팁, 1/4 크기 이미지 번호 캡션</p>
+    </a>
+    <a class="step-tile" href="#stage4">
+      <span class="num">STAGE 4 · CHARACTER BIBLE</span>
+      <h3>캐릭터·배경 일관성 바이블</h3>
+      <p>3종 레퍼런스 시트 선확정, 아날로그 딥펜·수채화 5대 원칙, 정적 <code>characters.html</code> 배포</p>
+    </a>
+    <a class="step-tile" href="#stage5">
+      <span class="num">STAGE 5 · ILLUSTRATION</span>
+      <h3>전권 삽화 양산 · 검수 · 삽입</h3>
+      <p>8컷+9번 여백 희생(워터마크 0%), 6계정 탭 순환, <code>=s0</code> 무손실 크롭, 4대 시각 QA</p>
+    </a>
+    <a class="step-tile" href="#stage6">
+      <span class="num">STAGE 6 · B5 HEADER &amp; DEPLOY</span>
+      <h3>B5 헤더 · 스토리맵 · 최종 배포</h3>
+      <p>5종 Ingredients 16:9 2K 생성, 실스캔 세피아 QR 자동 교체, GitHub Pages 배포 및 감사</p>
+    </a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: 스캔 이미지 분석 -> 마스터 JSON 제작 규칙 -->
+  <!-- ===================================================================== -->
+  <section id="stage1">
+    <div class="section-head">
+      <h2>Stage 1. 스캔 파일 분석 → 마스터 JSON 구축 규칙 (<code>scan-to-json</code>)</h2>
+      <span class="sub">원서 텍스트 무결성 확보의 최우선 출발점 · 외부 OCR 전면 금지</span>
+    </div>
+
+    <div class="callout warn">
+      <strong>절대 운영 계약 (Operating Contract):</strong>
+      모든 스캔 이미지는 반드시 <strong>Gemini 모델의 직접 시각 판독(Direct Vision)</strong>으로만 읽습니다.
+      Tesseract, EasyOCR, PaddleOCR, Python OCR 라이브러리, 외부 OCR API, 브라우저 OCR에 인식 작업을 위임하는 것을 전면 금지합니다.
+      또한 이미지 가로·세로 비율만으로 양면 펼침(spread) 여부를 단정하지 않으며, AI 2차 검수를 인간 검수 완료(<code>human_review_completed: true</code>)로 허위 표기하지 않습니다.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>단계별 필수 절차 (Step 0 ~ Step 4)</h3>
+        <ol class="clean">
+          <li><strong>Step 0 · 사전 점검 (Preflight &amp; Reuse Gate):</strong><br>
+            원본 폴더의 모든 이미지 파일명을 자연 정렬(<code>scan_index</code>, 1-based)로 열거하고, 손상·중복·비지원 파일을 탐지합니다. 파일 개수는 추정하지 않고 실제 열거 수치만 기록해 <code>preflight_report.md</code> (<code>PASS / CONDITIONAL / FAIL</code>)에 남깁니다.
+          </li>
+          <li><strong>Step 1 · 이미지 인벤토리 &amp; 펼침면 판정:</strong><br>
+            원본 이미지를 절대 리네임·재배열하지 않으며, 파일명을 책 페이지 번호로 사용하지 않습니다. 각 이미지를 직접 눈으로 확인해 단면/양면(spread), 좌·우 위치, 인쇄 쪽번호(folio), 챕터 제목, 머리말/꼬리말, 회전/흐림 여부를 기록합니다. 양면 펼침 방향(<code>left_to_right</code> / <code>right_to_left</code> / <code>unresolved</code>)은 인쇄 쪽번호 → 제목·문장 연결 순으로 판정합니다.
+          </li>
+          <li><strong>Step 2 · 2-Pass 직접 시각 전사:</strong><br>
+            • <strong>1차 전사(<code>raw_text</code>):</strong> 보이는 본문·인용부호·아포스트로피·줄바꿈·하이픈을 원형 그대로 기록. 쪽번호·단독 장번호·머리말/꼬리말은 본문이 아닌 <code>paratext</code>로 분리.<br>
+            • <strong>2차 재검수(<code>ai_second_pass</code>):</strong> 이전 출력만 읽지 않고 <strong>원본 이미지를 다시 열어</strong> 첫 줄·끝 줄·작은 글씨·숫자·고유명사·이탤릭/볼드·구두점을 줄 단위로 대조.<br>
+            • <strong>정제 본문(<code>text</code>):</strong> 단순 줄바꿈 해제와 명백한 하이픈 단어 결합만 수행. 요약·의역·문장 보완·장 병합 금지. 판독 불가 글자는 추측하지 않고 <code>[판독불가]</code> + 이미지 영역 설명 기록.
+          </li>
+          <li><strong>Step 3 · 10장 체크포인트 배치 저장:</strong><br>
+            한 번에 최대 <strong>10장 이내</strong> 배치로 작업합니다. 각 논리 페이지를 즉시 <code>pages/&lt;stable-page-id&gt;.json</code> (예: <code>scan-000014-right.json</code>)으로 저장하고, 배치 종료마다 <code>manifest.json</code>, <code>batches/batch-NNN-report.md</code>, <code>review_queue.json</code>을 갱신합니다. 검증된 페이지를 수정할 때는 덮어쓰지 않고 <code>history/</code>에 이전 버전을 보존합니다.
+          </li>
+          <li><strong>Step 4 · 책 전체 읽기 순서 복원 &amp; 마스터 JSON 통합:</strong><br>
+            모든 배치 완료 후 <strong>① 인쇄 쪽번호 → ② 장 순서 → ③ 페이지 간 문장 연결 → ④ 문단 흐름 → ⑤ 원본 파일 순서(최후 수단)</strong> 기준으로 정렬합니다. 누락·중복 쪽번호나 미해결 순서는 임의로 창작하지 않고 <code>reading_order_index: null</code>과 사유를 <code>review_queue.json</code>에 남깁니다. 검증된 순서로 전권 마스터 JSON(<code>00_&lt;BOOK&gt;_Master.json</code>)을 최종 생성합니다.
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>서식 보존 · 품질 게이트 기준</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>확정 규칙</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>formatting_spans</code></td>
+              <td>이탤릭·볼드·스몰캡스 등 의미 있는 서식은 0-based <code>paragraph_index</code>(<code>text.split('\n\n')</code> 기준), 정확한 <code>text_snippet</code>, 1-based <code>occurrence_in_paragraph</code>, <code>context_before/after</code>, <code>style</code>, <code>source_file</code>로 유일 앵커링.</td>
+            </tr>
+            <tr>
+              <td><code>uncertain_spans</code></td>
+              <td>문맥으로 고유명사·숫자를 추측 금지. 진짜 판독 불가 시에만 <code>[판독불가]</code> 표기 후 검토 큐 등록.</td>
+            </tr>
+            <tr>
+              <td><code>status</code> 판정</td>
+              <td>1·2차 직접 시각 검수 완료 + 중대 모호성 없음 + 스키마 유효 시에만 <code>ai_verified</code>. 그 외는 <code>review_needed</code> 또는 <code>blocked</code>.</td>
+            </tr>
+            <tr>
+              <td><code>FULLY_COMPLETE</code> 조건</td>
+              <td>누락·차단(<code>blocked</code>) 이미지 0건, 읽기 순서 충돌 0건, 스키마 검증 통과 시에만 선언.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:18px">표준 페이지 JSON 구조 예시 (<code>pages/scan-000014-right.json</code>)</h3>
+        <textarea id="jsonPageSchema" class="code-box" readonly>{
+  "page_id": "scan-000014-right",
+  "source_file": "IMG_0014.jpg",
+  "scan_index": 14,
+  "physical_side": "right",
+  "printed_folio": "12",
+  "reading_order_index": 12,
+  "raw_text": "Original line-by-line text with exact punctuation...",
+  "text": "Clean paragraph text with only line-wrap & hyphen rejoining...",
+  "paratext": {
+    "chapter_heading": "Chapter 2",
+    "running_header": "Mrs. Kormel Is Not Normal!",
+    "page_number": "12"
+  },
+  "formatting_spans": [
+    {
+      "paragraph_index": 1,
+      "text_snippet": "sees",
+      "occurrence_in_paragraph": 1,
+      "context_before": "when she ",
+      "context_after": " the bus",
+      "style": "italic",
+      "source_file": "IMG_0014.jpg"
+    }
+  ],
+  "uncertain_spans": [],
+  "verification": {
+    "ai_first_pass": true,
+    "ai_second_pass": true,
+    "human_review_completed": false,
+    "status": "ai_verified"
+  }
+}</textarea>
+        <div class="btn-row">
+          <button class="primary" onclick="copyById('jsonPageSchema', 'st1')">페이지 JSON 스키마 복사</button>
+          <span id="st1" class="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: 파트·장면 분할 & 단어장 정제 규칙 -->
+  <!-- ===================================================================== -->
+  <section id="stage2">
+    <div class="section-head">
+      <h2>Stage 2. 파트·장면 분할 (<code>scene-manifest.json</code>) &amp; 단어장 정제 규칙</h2>
+      <span class="sub">마스터 JSON 원문을 100% 무손실 유지하면서 학습 단위(Scene)와 어휘 해설 구축</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>장면 분할 &amp; 원문 보존 규칙</h3>
+        <ul class="clean">
+          <li><strong>파트(Part) 편성:</strong> 챕터 길이에 따라 1개 챕터를 1~2개 파트(예: <code>2-1</code>, <code>2-2</code>)로 나누어 학습 호흡(약 12~16장면/파트)을 균일하게 맞춥니다.</li>
+          <li><strong>장면(Scene) 단위:</strong> 기본 <strong>2~3문장 = 1장면</strong>. 짧은 대화가 연속될 때는 4~5문장을 한 호흡으로 묶고, 극적인 전환점이나 짧은 펀치라인은 1문장 단독 장면으로 분리합니다.</li>
+          <li><strong>원문 100% 무손실 오프셋:</strong> 모든 장면은 <code>source_start</code> ~ <code>source_end</code> 문자 인덱스로 마스터 JSON 원문과 정확히 1:1 매핑되어야 하며, 단 한 글자도 생략·개작하지 않습니다.</li>
+          <li><strong>장면 메타데이터(<code>settings</code>, <code>character_ids</code>):</strong> 각 장면에 실제 등장하는 장소와 캐릭터 ID만 기록합니다. <strong>원문에 묘사된 현재 행동만 실제 사건으로 그리며</strong>, 상상·회상·단순 언급은 사고 풍선(thought cloud)으로 분리합니다.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>단어 · 표현 정리 확정 규칙 (한글 문맥 뜻 + 쉬운 영영 풀이)</h3>
+        <ul class="clean">
+          <li><strong>본문 내 하이라이트(<code>&lt;mark&gt;</code>):</strong> 학습 가치가 높은 핵심 단어·구동사·관용표현을 <code>&lt;mark tabindex="0" title="짧은 한글 문맥 뜻: 장면 속 쓰임"&gt;</code>로 감싸 마우스 호버 및 키보드 포커스 시 즉시 뜻을 확인할 수 있게 합니다.</li>
+          <li><strong>하단 단어장 박스(<code>.words</code>) 2단 구성 (필수):</strong><br>
+            ① <strong>한글 문맥 의미(<code>&lt;span&gt;</code>):</strong> 사전식 나열 대신 <em>이 문맥에서 바로 이해되는 짧고 자연스러운 한국어 뜻</em> (예: <code>in a row</code> → <code>연달아, 쉬지 않고 연속으로</code>).<br>
+            ② <strong>쉬운 영영 풀이(<code>&lt;small class="en-def"&gt;</code>):</strong> 초등·중등 학습자가 영어 감각으로 직관 이해할 수 있는 간결한 영문 설명 (예: <code>happening one after another without a break</code>).
+          </li>
+          <li><strong>중복 노출 원칙:</strong> 이전 장에 나왔더라도 중요 표현이 새 문맥에 다시 등장하면 해당 장면에도 자연스럽게 재수록해 반복 습득을 유도합니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>표준 <code>scene-manifest.json</code> 구조 예시</h3>
+      <textarea id="sceneManifestSample" class="code-box" readonly>{
+  "source_file": "00_MWS11_NotebookLM_Master.json",
+  "source_preserved": true,
+  "complete_book": true,
+  "part_count": 18,
+  "scene_count": 252,
+  "illustration_rule": "1 scene illustration per 2-3 sentences (8 scenes + 1 blank watermark slot per 3x3 grid)",
+  "scenes": [
+    {
+      "id": "1-1-scene-01",
+      "global_idx": 1,
+      "part_id": "MWS11_C01_P01",
+      "sentence_count": 5,
+      "source_start": 0,
+      "source_end": 189,
+      "source_text": "My name is A.J. and I hate school.\nDo you know which is the worst day of the week? ...",
+      "settings": ["Front sidewalk and curb outside A.J.'s house on Monday morning, waiting for the school bus"],
+      "character_ids": ["MWS11-AJ-01"],
+      "vocab": [
+        {
+          "term": "in a row",
+          "ko": "연달아, 쉬지 않고 연속으로",
+          "en": "happening one after another without a break"
+        }
+      ]
+    }
+  ]
+}</textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="copyById('sceneManifestSample', 'st2')">scene-manifest 예시 복사</button>
+        <span id="st2" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: 공식 읽기 웹사이트(index.html) 제작 규칙 -->
+  <!-- ===================================================================== -->
+  <section id="stage3">
+    <div class="section-head">
+      <h2>Stage 3. 공식 읽기 웹사이트 (<code>index.html</code>) 구축 템플릿</h2>
+      <span class="sub">단일 정적 HTML · 모바일/태블릿/인쇄 완벽 대응 · 1/4 크기 이미지 번호 캡션</span>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>영역</th>
+            <th>확정 디자인 &amp; 기능 사양</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>상단 고정 바 (<code>&lt;nav&gt;</code>)</strong></td>
+            <td><code>캐릭터 시트</code> 링크(<code>characters.html</code>) · 파트 점프 목차(<code>&lt;select id="toc"&gt;</code>) · 글자 크기 슬라이더(<code>14pt~50pt</code>, 기본 <code>19pt</code>, CSS 변수 <code>--size</code> 연동) · <code>다크 모드</code> 토글(<code>body.dark</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>리딩 컬럼 &amp; 타이포</strong></td>
+            <td><code>max-width: 800px</code>, 따뜻한 종이 배경(<code>#faf8f1</code>) + 딥그린 잉크(<code>#203b37</code>), 본문 <code>Georgia, serif</code>, UI/단어장 <code>system-ui</code></td>
+          </tr>
+          <tr>
+            <td><strong>장면 교차 순서</strong></td>
+            <td><code>[SCENE 번호 · 문장 수]</code> → <code>[삽화 이미지 + #NNN 캡션]</code> → <code>[2~3문장 원문 + &lt;mark&gt;]</code> → <code>[단어·표현 박스(.words)]</code> → <code>[접이식 장면 구성(&lt;details&gt;)]</code></td>
+          </tr>
+          <tr>
+            <td><strong>이미지 번호 캡션</strong><br><span class="badge ok">확정 규칙</span></td>
+            <td>모든 <code>&lt;figure class="scene-art"&gt;</code> 내부 이미지 바로 아래에 <code>&lt;figcaption&gt;#001&lt;/figcaption&gt;</code> ~ <code>#NNN</code> 배치. CSS <code>font-size: 0.25em</code>으로 설정해 <strong>보이는 본문 글자 크기의 정확히 1/4</strong>을 유지(슬라이더·인쇄 모두 자동 비례).</td>
+          </tr>
+          <tr>
+            <td><strong>인쇄 &amp; 성능 최적화</strong></td>
+            <td>모든 삽화에 <code>loading="lazy"</code> 및 WebP(quality 92) 적용. <code>@media print</code> 시 네비게이션 숨김, 본문 <code>12pt</code> 자동 전환.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>확정 Scene HTML &amp; 핵심 캡션·단어장 CSS 스니펫</h3>
+      <textarea id="htmlTemplateCode" class="code-box tall" readonly>&lt;style&gt;
+  :root { --paper:#faf8f1; --ink:#203b37; --muted:#596a63; --line:#d9ded5; --size:19pt; }
+  section { font-size: var(--size); line-height: 1.7; }
+  .scene-art { margin: 0 0 22px; }
+  .scene-art img { display:block; width:100%; max-width:540px; margin:0 auto; border-radius:16px;
+                   box-shadow:0 8px 24px rgba(32,59,55,.12); border:1px solid var(--line); }
+  .scene-art figcaption { font-family:system-ui,sans-serif; font-size:.25em; line-height:1.4;
+                          color:var(--muted); text-align:center; margin-top:6px; letter-spacing:.04em; }
+  .words { font:15px/1.6 system-ui; background:#91ad9520; padding:18px 20px; border-radius:12px; margin-top:20px; }
+  .words .en-def { display:block; color:var(--ink); opacity:.82; font-style:italic; font-size:14px; margin-top:2px; }
+&lt;/style&gt;
+
+&lt;div class="scene" id="1-1-scene-01"&gt;
+  &lt;div class="scene-label"&gt;SCENE 01 · 5 sentences&lt;/div&gt;
+  &lt;figure class="scene-art"&gt;
+    &lt;img src="assets/scenes/scene_001.webp" alt="Scene 001" loading="lazy"&gt;
+    &lt;figcaption&gt;#001&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;p&gt;Because Monday is the start of five days of school &lt;mark tabindex="0" title="연달아, 연속으로"&gt;in a row&lt;/mark&gt;.&lt;/p&gt;
+  &lt;div class="words"&gt;
+    &lt;b&gt;단어 · 표현&lt;/b&gt;
+    &lt;div&gt;
+      &lt;strong&gt;in a row&lt;/strong&gt; &lt;span&gt;연달아, 쉬지 않고 연속으로&lt;/span&gt;
+      &lt;small class="en-def"&gt;happening one after another without a break&lt;/small&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;details class="scene-plan"&gt;
+    &lt;summary&gt;장면 구성 보기&lt;/summary&gt;
+    &lt;p lang="ko"&gt;장소: ...&lt;/p&gt;
+    &lt;p&gt;등장: ...&lt;/p&gt;
+    &lt;p class="notice"&gt;이미지 생성 완료 · 원문에 묘사된 현재 행동만 그리며, 상상·회상·언급은 실제 사건으로 그리지 않습니다.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="copyById('htmlTemplateCode', 'st3')">웹사이트 Scene HTML·CSS 복사</button>
+        <a href="mws11/index.html" style="font-size:14px;font-weight:700;color:var(--accent)">MWS11 확정 읽기 웹 예시 보기 →</a>
+        <span id="st3" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 4: 캐릭터·배경 일관성 바이블(characters.html) 제작 규칙 -->
+  <!-- ===================================================================== -->
+  <section id="stage4">
+    <div class="section-head">
+      <h2>Stage 4. 캐릭터·배경 일관성 바이블 (<code>characters.html</code>) 제작 규칙</h2>
+      <span class="sub">단 1장의 본문 삽화보다 먼저 3종 시트와 화풍 원칙을 잠그는 단계</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>필수 선제작 3종 레퍼런스 시트</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td><strong>Sheet 1</strong><br><code>sheet1-core-characters.webp</code></td>
+              <td>주인공 및 핵심 등장인물 4~6명. 동일 학년 신장 비율, 피부 톤, 머리·안경·복장·대표 소품(예: 풀린 신발끈, 손목시계, 헬멧·호루라기) 고정.</td>
+            </tr>
+            <tr>
+              <td><strong>Sheet 2</strong><br><code>sheet2-secondary-characters.webp</code></td>
+              <td>조연 인물 + 핵심 소품/장난감. 원작 고증상 오해 위험 요소 명시(예: 완전 민머리 100%, 완전 착의 100%, 사람 크기가 아닌 소형 플라스틱 장난감).</td>
+            </tr>
+            <tr>
+              <td><strong>Sheet 3</strong><br><code>sheet3-locations-bus.webp</code></td>
+              <td>주요 배경 6곳 및 대표 탈것/건물 수채화 시트. 전권 색감 팔레트와 공간 구조 통일.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>확정 아날로그 딥펜·수채화 5대 프롬프트 원칙</h3>
+        <ol class="clean">
+          <li><strong>부정어(<code>NO</code>/<code>NEVER</code>) 배제:</strong> 원하는 손그림 결(<code>slightly imperfect, wobbly lines, uneven ink pressure, visible nib scratch</code>)을 긍정문으로 묘사.</li>
+          <li><strong>역할 분리 서술:</strong> Raina Telgemeier풍 비율·표정 + 세피아 차콜 딥펜 선화 + 미색 콜드프레스 수채화지(<code>#FAF5EC</code>) + 투명 수채화 번짐(<code>slight color bleed outside the ink lines</code>, <code>unpainted off-white paper highlights</code>).</li>
+          <li><strong>대괄호 카메라 태그 금지:</strong> <code>[LOW-ANGLE SHOT]</code> 대신 <code>Low-angle shot looking up...</code>처럼 자연어 문장으로 앵글 서술(프레임 하단 캡션 오출력 방지).</li>
+          <li><strong>과장된 코믹 연기 + 손글씨 영어 SFX:</strong> 코믹한 표정(뽀뽀 놀림, 땀방울, 기절·충격, 과장된 눈물 등)과 손글씨 영어 효과음(<code>POP!</code>, <code>WHOOSH!</code>, <code>BONK!</code>, <code>CHOMP!</code>) 적극 반영. 대사 말풍선·패널 번호·외부 캡션 0%.</li>
+          <li><strong>정적 <code>characters.html</code> 배포:</strong> 3종 시트 확대 뷰어 + 편집·복사 가능한 마스터 프롬프트 + 캐릭터/장소 영문 스니펫 + 시네마틱 앵글 라이브러리 공개.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 5: 전권 삽화 양산 · 크롭 · 시각 QA · 웹사이트 삽입 -->
+  <!-- ===================================================================== -->
+  <section id="stage5">
+    <div class="section-head">
+      <h2>Stage 5. 전권 삽화 양산 · 자동 크롭 · 시각 QA · 웹사이트 삽입 규칙</h2>
+      <span class="sub">워터마크 0% · 6계정 순환 · 4대 불량 검수 및 선택 재생성</span>
+    </div>
+
+    <div class="callout teal">
+      <strong>핵심 혁신 — 8컷 + 9번 빈 칸 희생 전략 (Watermark 0%):</strong>
+      Google Flow 1:1 3×3 그리드 생성 시 <strong>1~8번 칸만 실제 스토리 장면</strong>으로 배치하고,
+      <strong>9번 칸(우측 하단)은 완전히 비어 있는 미색 수채화 종이 여백</strong>으로 지정합니다.
+      Google Flow의 <code>AI</code>/Gemini 워터마크가 우측 하단 9번 빈 칸에만 격리되므로, 1~8번 컷만 크롭하면 <strong>전권 워터마크 0%</strong>를 완벽히 보장합니다.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Google Flow 멀티 계정 양산 &amp; 크롭 파이프라인</h3>
+        <ol class="clean">
+          <li><strong>6계정 탭 이름 고정 &amp; 엄격 순환:</strong><br>
+            브라우저에 Google Flow 6개 계정 탭을 열어 프로젝트 이름을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>으로 설정하고, 1그리드 생성마다 반드시 다음 탭(<code>/u/1/</code> → <code>/u/2/</code> → … → <code>/u/6/</code>)으로 이동합니다. 연속 동일 탭 생성 금지.</li>
+          <li><strong>3종 레퍼런스 시트 첨부(Ingredients):</strong><br>
+            매 생성 시 Stage 4의 3종 시트(<code>sheet1</code>, <code>sheet2</code>, <code>sheet3</code>)를 첨부해 캐릭터·배경·화풍을 고정합니다.</li>
+          <li><strong>무손실 원본 저장(<code>=s0</code> 트릭):</strong><br>
+            썸네일 URL의 <code>=s512-rw</code> 또는 <code>=s1600-rw</code>를 <code>=s0</code>으로 치환해 원본 <code>1024×1024</code> 무손실 PNG로 저장합니다.</li>
+          <li><strong>자동 거터 감지 크롭 &amp; HTML 동기화:</strong><br>
+            <code>crop_and_deploy_grid.py</code>로 각 그리드의 1~8번 패널(마지막 그리드는 잔여 컷 수만큼)을 자동 크롭해 <code>assets/scenes/scene_NNN.webp</code>(quality 92)로 저장하고, <code>index.html</code>의 <code>&lt;figure class="scene-art"&gt;</code> + <code>&lt;figcaption&gt;#NNN&lt;/figcaption&gt;</code>까지 자동 반영합니다.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>4대 시각 검수(QA) &amp; 재생성 프로토콜</h3>
+        <p style="margin-top:0;font-size:14.5px;color:var(--muted)">
+          생성된 <strong>모든 그리드</strong>는 크롭 전 직접 시각 검수(<code>read_file</code>)하여 아래 4대 불량 기준을 통과해야 합니다.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>점검 항목</th>
+              <th>불량 판정 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 얼굴 · 안경 뭉개짐</strong></td>
+              <td>눈·코·입이 번지거나 비대칭으로 붕괴, 안경테 소실·왜곡</td>
+            </tr>
+            <tr>
+              <td><strong>2. 손가락 · 신체 왜곡</strong></td>
+              <td>손가락 개수 이상, 팔다리 관절 부자연스러움</td>
+            </tr>
+            <tr>
+              <td><strong>3. 소품 · SFX 철자 깨짐</strong></td>
+              <td>간판·플래시카드·효과음 영어 철자 오타 또는 깨진 글자</td>
+            </tr>
+            <tr>
+              <td><strong>4. 캐릭터 일관성 이탈</strong></td>
+              <td>머리색·피부톤·복장·신장 비율·예외 설정(민머리/착의/장난감) 이탈</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin:14px 0 0">
+          <strong>재생성 규칙:</strong> 불량 패널 <strong>1~2컷</strong> → 다음 계정 탭에서 <strong>1024px 1:1 단독 컷 재생성</strong> 후 해당 <code>scene_NNN.webp</code>만 교체 · 불량 <strong>3컷 이상</strong> → 다음 탭에서 그리드 전체 재생성.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>재사용 8+1 본문 삽화 그리드 마스터 프롬프트 &amp; 배포 감사 명령어</h3>
+      <textarea id="gridPromptBox" class="code-box" readonly>A clean 1:1 3x3 graphic novel storyboard grid of 9 equal square panels separated by crisp off-white paper gutters, illustrated in an expressive American middle-grade children's sketchbook style inspired by Raina Telgemeier's character proportions and exaggerated comic acting. Drawn with traditional sepia-charcoal dip pen with slightly imperfect, wobbly lines, uneven ink pressure, and visible nib scratch, painted with loose translucent watercolor washes on textured off-white cold-press paper with slight color bleed outside the ink lines; unpainted off-white paper serves as natural highlights. Match exact character designs and locations from the attached 3 reference sheets. Include bold hand-lettered English comic sound effects integrated into the artwork, with completely wordless acting (zero speech bubbles, zero panel numbers, zero captions).
+
+Panel 1 (Top-Left): [Scene N+0 — natural-prose camera angle, comic expression, action, short English SFX]
+...
+Panel 8 (Bottom-Center): [Scene N+7]
+Panel 9 (Bottom-Right): Completely blank empty textured off-white cold-press watercolor paper square, pure clean empty margin space with zero drawings, zero borders, and zero marks.</textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="copyById('gridPromptBox', 'st5')">8+1 그리드 프롬프트 복사</button>
+        <span id="st5" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 6: B5 리딩 워크북 헤더 · 스토리맵 & GitHub Pages 최종 배포 -->
+  <!-- ===================================================================== -->
+  <section id="stage6">
+    <div class="section-head">
+      <h2>Stage 6. B5 워크북 1행 헤더 · 2행 스토리맵 &amp; GitHub Pages 최종 배포</h2>
+      <span class="sub">인쇄 교재 연동 및 무결성 자동 감사</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>B5 리딩 워크북 헤더 · 스토리맵 요약</h3>
+        <ul class="clean">
+          <li><strong>필수 5종 Ingredients:</strong> Stage 4의 3종 시트 + 원본 책 표지 + 해당 파트 시작 앵커(<code>#2-1</code> 등) 세피아 QR 코드.</li>
+          <li><strong>생성 규격:</strong> Google Flow <code>Nano Banana 2.1</code> · <code>16:9</code> · <code>High</code> · <code>x2</code> → 최적안 <code>2K Upscaled (2752×1536)</code> 다운로드.</li>
+          <li><strong>1열 2행 자동 분할 &amp; 실스캔 QR 교체:</strong> <code>process_flow_header.py</code> 실행 시 손그림 테두리를 보존한 채 실제 스캔 가능한 세피아 QR(<code>#2C2420</code>/<code>#FCF8EF</code>, <code>ECC=H</code>)로 교체 후 1행(p.1 파노라마 헤더)과 2행(p.8 영문 일러스트 스토리맵)으로 자동 분할.</li>
+        </ul>
+        <div class="btn-row">
+          <a href="mws11/header-template.html"><button class="primary" type="button">B5 헤더 · 스토리맵 상세 빌더 열기 →</button></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>최종 배포 &amp; 전권 무결성 감사 절차</h3>
+        <textarea id="deployAuditBox" class="code-box" readonly># 1. 배치 크롭 &amp; HTML 동기화
+python crop_and_deploy_grid.py grid_01.png 1 8 grid_02.png 9 8 ...
+
+# 2. 전권 이미지 파일 누락·저용량·HTML 참조 수량 자동 감사
+python -c "import os, re; ..."
+# 기대 출력: AUDIT: files_ok=252/252, missing=[], bad_small=[], html_refs=252
+
+# 3. Git 커밋 · 푸시 &amp; GitHub Pages 빌드 상태 확인
+git add &lt;book&gt;/index.html &lt;book&gt;/characters.html &lt;book&gt;/assets/
+git commit -m "Deploy complete illustrated reading viewer"
+git push origin main
+gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, commit, updated_at}"</textarea>
+        <div class="btn-row">
+          <button class="primary" onclick="copyById('deployAuditBox', 'st6')">배포·감사 명령 복사</button>
+          <span id="st6" class="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FINAL QA CHECKLIST -->
+  <!-- ===================================================================== -->
+  <section id="final-qa">
+    <div class="section-head">
+      <h2>전 공정 최종 납품 QA 체크리스트 (Stage 1 → Stage 6)</h2>
+      <span class="sub">새 원서 프로젝트 완료 전 전 항목 체크</span>
+    </div>
+
+    <div class="qa-bar">
+      <span>진행률: <span id="qaCount">0 / 10</span> 완료</span>
+      <button type="button" onclick="resetQa()">체크 초기화</button>
+    </div>
+
+    <ul class="checklist" id="qaList">
+      <li><input type="checkbox"> <span><strong>[Stage 1]</strong> 외부 OCR 없이 Gemini 직접 시각 2-Pass로 전 스캔 이미지를 전사하고 <code>preflight_report.md</code>·배치 리포트·<code>review_queue.json</code>을 남겼는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 1]</strong> 파일명이 아닌 인쇄 쪽번호·문장 연결 기준으로 책 읽기 순서를 복원해 무손실 마스터 JSON을 완성했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 2]</strong> 2~3문장 단위로 <code>scene-manifest.json</code>을 분할하고 원문 오프셋 100% 보존 및 현재 행동/상상 구분을 마쳤는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 2]</strong> 모든 핵심 어휘에 <code>&lt;mark&gt;</code> 툴팁과 <code>.words</code> 박스(짧은 한글 문맥 뜻 + 쉬운 영영 풀이 <code>.en-def</code>)를 수록했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 3]</strong> 확정 읽기 웹사이트(<code>index.html</code>)에 목차·글자 크기 슬라이더·다크 모드·인쇄 스타일 및 <strong>1/4 크기(<code>0.25em</code>) 이미지 번호 캡션(<code>#001</code>~)</strong>을 적용했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 4]</strong> 본문 삽화 전 3종 레퍼런스 시트와 원작 고증 기준을 확정한 정적 <code>characters.html</code>을 선배포했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 5]</strong> 모든 3×3 그리드에서 9번 칸을 빈 미색 여백으로 희생해 워터마크 0%를 달성하고, 6계정 탭 로테이션을 준수했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 5]</strong> 전 그리드를 직접 시각 검수(얼굴·안경·손·SFX 철자·일관성)하여 불량 컷을 재생성 완료했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 6]</strong> B5 1행 파노라마 헤더와 2행 영문 일러스트 스토리맵의 철자·실스캔 세피아 QR을 휴대폰으로 검증했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[배포]</strong> 파일 누락 0건·저용량 손상 0건·HTML 참조 수량 일치 감사 후 <code>origin/main</code> 푸시 및 GitHub Pages <code>built</code> 상태를 확인했는가?</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Tiger Reading Viewer · Official End-to-End Production Manual (V1.0)</span>
+    <span>
+      <a href="mws11/index.html">MWS11 읽기 웹 (252/252)</a> ·
+      <a href="mws11/characters.html">MWS11 캐릭터 바이블</a> ·
+      <a href="mws11/header-template.html">B5 헤더 템플릿 빌더</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+  function copyById(textareaId, statusId) {
+    const el = document.getElementById(textareaId);
+    navigator.clipboard.writeText(el.value).then(() => {
+      const st = document.getElementById(statusId);
+      st.textContent = '✓ 클립보드에 복사되었습니다!';
+      setTimeout(() => { st.textContent = ''; }, 2400);
+    });
+  }
+
+  const boxes = Array.from(document.querySelectorAll('#qaList input[type="checkbox"]'));
+  function updateQa() {
+    const done = boxes.filter(b => b.checked).length;
+    document.getElementById('qaCount').textContent = `${done} / ${boxes.length}`;
+  }
+  function resetQa() {
+    boxes.forEach(b => { b.checked = false; });
+    updateQa();
+  }
+  boxes.forEach(b => b.addEventListener('change', updateQa));
+  updateQa();
+</script>
+</body>
+</html>

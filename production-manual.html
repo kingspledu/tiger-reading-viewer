@@ -755,14 +755,14 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
   <!-- ===================================================================== -->
   <section id="mth-ft">
     <div class="section-head">
-      <h2>★ 시리즈 분기 규칙: Magic Tree House Fact Tracker 전용 (삽화 생성 · 캐릭터 고정)</h2>
-      <span class="sub">논픽션 교양 동반서 · MWS 수채화/8+1 규칙 대신 아래 전용 표준을 적용</span>
+      <h2>★ 시리즈 분기 규칙: Magic Tree House Fact Tracker 전용 (웹 템플릿 · NatGeo 실사 · 캐릭터 고정)</h2>
+      <span class="sub">공식 레퍼런스: <a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener"><code>knights-castles-fact-reader</code> ↗</a> · National Geographic급 실사 기준</span>
     </div>
 
     <div class="callout teal">
-      <strong>적용 범위:</strong> Stage 1(스캔→마스터 JSON) · Stage 2(단어장 정제) · Stage 3(읽기 웹사이트 기본 골격)은 공통이지만,
-      <strong>Magic Tree House Fact Tracker 시리즈</strong>는 논픽션 과학·역사 자료와 잭·애니 가이드 삽화가 공존하므로
-      <strong>캐릭터 고정 방식과 삽화 생성 규칙을 My Weird School과 완전히 분리</strong>합니다.
+      <strong>공식 레퍼런스 확정:</strong> 대상 도서가 <strong>Magic Tree House Fact Tracker 시리즈</strong>인 경우,
+      웹페이지 UI·학습 구조는 <a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener"><strong>Knights and Castles Fact Reader (<code>kingspledu.github.io/knights-castles-fact-reader/</code>)</strong></a>를 공식 레퍼런스로 삼으며,
+      본문 논픽션 이미지는 <strong>National Geographic 매거진에 실릴 법한 고해상도 다큐멘터리 실사 사진</strong>을 기준으로 생성합니다.
     </div>
 
     <div class="card">
@@ -777,28 +777,33 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
         </thead>
         <tbody>
           <tr>
-            <td><strong>캐릭터 고정 범위</strong></td>
-            <td>권별 등장인물 10~12명 + 배경 6곳을 <strong>매 권 3종 시트</strong>로 신규 구축</td>
-            <td><strong>전 시리즈 공통 2인 고정 (<code>jack</code>, <code>annie</code>)</strong> — 매 권 새 캐릭터 시트 제작 불필요. 기존 공식 잭·애니 레퍼런스를 전권 재사용하고 장면 요구 시에만 탐험복·배낭·수첩 등 소품 추가(크롭 얼굴 컷에는 소품 미추가).</td>
+            <td><strong>공식 웹 레퍼런스</strong></td>
+            <td><a href="mws11/index.html"><code>tiger-reading-viewer/mws11/index.html</code></a><br><span style="color:var(--muted);font-size:13px">장면별 2~3문장 교차 + 하단 <code>.words</code> 박스 + 1/4 크기 <code>#NNN</code> 캡션</span></td>
+            <td><a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener"><code>knights-castles-fact-reader/</code> ↗</a><br><span style="color:var(--muted);font-size:13px">PWA 앱 설치 · 문단 라벨(<code>A/B/C</code>)+문장 번호(<code>¹²³</code>) · 클릭 펼침 단어(<code>.vocab-word</code>) · 팩트체크 각주(<code>주1</code>/<code>.fact-notes</code>) · 잭/애니 대사(<code>.speech-transcript</code>)</span></td>
           </tr>
           <tr>
-            <td><strong>화풍 · 스타일 모드</strong></td>
+            <td><strong>캐릭터 고정 범위</strong></td>
+            <td>권별 등장인물 10~12명 + 배경 6곳을 <strong>매 권 3종 시트</strong>로 신규 구축</td>
+            <td><strong>전 시리즈 공통 2인 고정 (<code>jack</code>, <code>annie</code>)</strong> — 매 권 새 캐릭터 시트 제작 불필요. 공식 잭·애니 레퍼런스를 전권 재사용하고 장면 요구 시에만 탐험복·배낭·수첩 등 소품 추가(크롭 얼굴 컷에는 소품 미추가).</td>
+          </tr>
+          <tr>
+            <td><strong>화풍 · 이미지 기준</strong></td>
             <td>전 장면 단일 통일 화풍:<br>세피아 딥펜 + 투명 수채화 (Raina Telgemeier풍 코믹 연기)</td>
-            <td><strong>3대 카테고리별 스타일 엄격 분리</strong>:<br>
-              ① <code>non_character</code> → <code>photorealistic</code> (실사 다큐멘터리 사진·화석·박물관 전시)<br>
-              ② <code>magic_tree_house_character</code> → <code>consistent_storybook_character</code> (흑백 펜화 + 크로스해칭·스티플링, 수채화·채색 금지)<br>
-              ③ <code>mixed_composite</code> → <code>mixed_composite</code> (실사 과학/역사 자료 + 흑백 펜화 잭·애니 레이어 합성)
+            <td><strong>National Geographic 실사 중심 + 3대 카테고리 분리</strong>:<br>
+              ① <code>non_character</code> → <strong>National Geographic 다큐멘터리 실사 사진</strong> (<code>photorealistic</code>: 자연광·현장 고증·박물관/유적/생태 초고화질)<br>
+              ② <code>magic_tree_house_character</code> → <code>consistent_storybook_character</code> (잭·애니 2인 고정 가이드/대사 컷)<br>
+              ③ <code>mixed_composite</code> → <code>mixed_composite</code> (NatGeo 실사 배경/자료 + 고정 캐릭터 잭·애니 합성)
             </td>
           </tr>
           <tr>
             <td><strong>이미지 내 텍스트 · SFX</strong></td>
             <td>손글씨 영어 효과음(<code>POP!</code>, <code>BONK!</code>, <code>WHOOSH!</code>) 이미지 내 적극 삽입</td>
-            <td><strong>이미지 내 텍스트 · 캡션 · 말풍선 · SFX 전면 금지.</strong> 모든 라벨과 말풍선·사이드 메모는 뷰어 HTML/CSS 레이어에서 별도 렌더링.</td>
+            <td><strong>이미지 내 텍스트 · 캡션 · 말풍선 · SFX 전면 금지.</strong> 모든 캡션(<code>&lt;figcaption&gt;</code>)·팩트체크 각주·잭/애니 대사는 뷰어 HTML/CSS 레이어에서 별도 렌더링.</td>
           </tr>
           <tr>
             <td><strong>생성 비율 · 배치</strong></td>
             <td>전 장면 1:1 통일 (3×3 그리드 8컷 + 9번 빈 칸 워터마크 희생)</td>
-            <td>원서 레이아웃 목적별 가변 비율(<code>4:3</code> 본문/캐릭터 컷, <code>4:1</code> 장식 띠 등) + 마스터 JSON의 <code>source_bbox_norm</code>·<code>anchor</code>·<code>layout</code>·<code>frame</code> 메타데이터 기반 배치.</td>
+            <td>레퍼런스 웹 기준 <code>1:1</code>(<code>410×410</code> 썸네일 + 클릭 시 원본 새 탭 확대) 또는 원서 목적별 가변 비율(<code>4:3</code>, <code>4:1</code>), 마스터 JSON <code>anchor</code>·<code>layout</code> 연동.</td>
           </tr>
         </tbody>
       </table>
@@ -806,69 +811,55 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
 
     <div class="grid-2" style="margin-top:20px">
       <div class="card">
-        <h3>1. Fact Tracker 캐릭터 고정 규칙 (Jack &amp; Annie 2인 전용)</h3>
+        <h3>1. Fact Tracker 웹 구조 레퍼런스 (<code>knights-castles-fact-reader</code>)</h3>
         <ul class="clean">
-          <li><strong><code>jack</code> (잭) 고정 기준:</strong><br>
-            매 장면 동일한 소년 얼굴·어린이 체격 비율, 짧은 머리, <strong>둥근 안경(절대 누락 금지)</strong>. 탐험복·사파리 모자·배낭·수첩·연필은 <em>장면이 명시적으로 요구할 때만</em> 추가하며, 얼굴 클로즈업(cropped headshot)에는 소품을 임의로 붙이지 않습니다.
-          </li>
-          <li><strong><code>annie</code> (애니) 고정 기준:</strong><br>
-            매 장면 동일한 소녀 얼굴·어린이 체격 비율, <strong>앞머리 있는 짧은 어두운 머리(short dark hair with bangs)</strong>. 단발과 양갈래(pigtails)를 번갈아 바꾸지 않습니다. 탐험복·가방은 장면 요구 시만 표시합니다.
-          </li>
-          <li><strong>캐릭터 공통 화풍·금지 기준:</strong><br>
-            • <strong>허용:</strong> 흑백 어린이 동화책 펜화(clean fine outlines, gentle cross-hatching and stipple shading, white paper background).<br>
-            • <strong>절대 금지:</strong> 실사/실제 어린이 사진화, 성인 비율, 3D 렌더, 애니메 화풍, <strong>수채화 및 컬러 채색</strong>, 잭·애니 얼굴 뒤바뀜, 잭 안경 누락.
-          </li>
+          <li><strong>PWA &amp; 플로팅 독서 바:</strong> <code>manifest.webmanifest</code> + <code>pwa.js</code>로 앱 설치 지원, 상단 <code>READ · THE READING ROOM</code>과 플로팅 목차·글자 크기(<code>14~50pt</code>, <code>A−/A+</code>)·다크 테마(<code>◐ 테마</code>) 제공.</li>
+          <li><strong>문단·문장 정밀 번호 체계:</strong> 각 문단에 <code>A, B, C...</code> 라벨(<code>.paragraph-label</code>), 모든 문장 앞에 위첨자 번호(<code>¹ ² ³</code>, <code>.sentence-number</code>)를 부여해 교실 수업·지문 참조에 최적화.</li>
+          <li><strong>인라인 클릭 어휘(<code>.vocab-word</code>):</strong> 밑줄 친 단어를 클릭하면 문장 바로 아래에 <code>.vocab-definition</code>(한글 뜻 + 영문 설명)이 토글로 펼쳐짐.</li>
+          <li><strong>팩트체크 각주(<code>.fact-ref</code> → <code>.fact-notes</code>):</strong> 역사·과학적 보완이 필요한 문장에 <code>주1</code>, <code>주2</code>를 달고 장 하단에 검증 근거 링크(<code>.fact-sources</code>) 수록.</li>
+          <li><strong>클릭 확대 도판 &amp; 캡션:</strong> 모든 <code>&lt;figure&gt;</code>는 <code>&lt;a target="_blank"&gt;</code>로 고해상도 원본을 열 수 있으며, 아래에 명확한 설명 캡션(<code>&lt;figcaption&gt;</code>)을 표시.</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>2. Fact Tracker 3대 이미지 카테고리 생성 규칙</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>카테고리 / <code>style_mode</code></th>
-              <th>적용 대상 및 필수 제약</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>non_character</code><br><span class="badge teal">photorealistic</span></td>
-              <td>화석·공룡 뼈대·유물·자연 생태·박물관 전시·장식 오브제 등 캐릭터가 없는 모든 논픽션 도판.<br><strong>규칙:</strong> 고해상도 다큐멘터리 사진·스튜디오 조명. <em>만화/일러스트화·텍스트·워터마크 전면 금지.</em></td>
-            </tr>
-            <tr>
-              <td><code>magic_tree_house_character</code><br><span class="badge">consistent_storybook_character</span></td>
-              <td>잭(`jack`)·애니(`annie`) 단독 또는 2인 등장 가이드·사이드노트·서문/결말 컷.<br><strong>규칙:</strong> 흑백 펜화·스티플링 음영 통일. <em>채색·수채화·실사화·말풍선 텍스트 전면 금지.</em></td>
-            </tr>
-            <tr>
-              <td><code>mixed_composite</code><br><span class="badge warn">mixed_composite</span></td>
-              <td>실제 과학/역사 자료(공룡 알 부화·화석·박물관 등) 옆에 잭 또는 애니가 해설자로 함께 등장하는 장면.<br><strong>규칙:</strong> 논픽션 주제는 <strong>100% 실사(photorealistic)</strong>로, 잭·애니는 <strong>100% 흑백 펜화 일러스트 레이어</strong>로 스케일·조명을 맞춰 자연 합성. <em>아이들 실사화 금지 · 과학 자료 만화화 금지.</em></td>
-            </tr>
-          </tbody>
-        </table>
+        <h3>2. National Geographic 실사 기준 &amp; Jack · Annie 2인 고정 규칙</h3>
+        <ul class="clean">
+          <li><strong>본문 논픽션 이미지 = National Geographic 다큐멘터리 실사:</strong><br>
+            역사 건축물·기사 갑옷·공룡 화석·자연 생태·인물 생활사 등 모든 논픽션 주제는 <strong>실제 National Geographic 사진작가가 현장에서 35mm/85mm DSLR로 촬영한 듯한 초고화질 다큐멘터리 실사</strong>로 생성합니다. 자연광·골든아워·역사적 고증·실제 직물/석재/금속/화석 질감을 살리며 만화·수채화·3D CG·텍스트·워터마크를 전면 배제합니다.
+          </li>
+          <li><strong><code>jack</code> (잭) 고정 기준:</strong><br>
+            매 장면 동일한 소년 얼굴·어린이 체격 비율, 짧은 머리, <strong>둥근 안경(절대 누락 금지)</strong>. 탐험복·배낭·수첩·연필은 장면이 요구할 때만 표시(크롭 얼굴 컷에는 소품 미추가).
+          </li>
+          <li><strong><code>annie</code> (애니) 고정 기준:</strong><br>
+            매 장면 동일한 소녀 얼굴·어린이 체격 비율, <strong>앞머리 있는 짧은 어두운 머리</strong> 고정(단발↔양갈래 혼용 금지). 탐험복·가방은 장면 요구 시만 표시.
+          </li>
+          <li><strong><code>mixed_composite</code> 합성 원칙:</strong><br>
+            배경과 과학/역사 자료는 100% NatGeo 실사로 유지하고, 고정 캐릭터 잭·애니만 일관된 캐릭터 스타일로 자연스럽게 합성합니다(과학 자료 만화화 금지 · 캐릭터 얼굴/비율 붕괴 금지).
+          </li>
+        </ul>
       </div>
     </div>
 
     <div class="card" style="margin-top:20px">
-      <h3>재사용 Magic Tree House Fact Tracker 3종 프롬프트 템플릿</h3>
-      <textarea id="mthFtPrompts" class="code-box tall" readonly>=== [1] non_character (style_mode: photorealistic) ===
-PROMPT: [Subject description: e.g., A realistic fossilized dinosaur bone fragment / museum exhibit / natural habitat], educational documentary photography, natural or studio lighting, high-resolution scientific texture.
-NEGATIVE: No text, no captions, no labels, no watermark, no cartoon style, no illustration.
+      <h3>재사용 Magic Tree House Fact Tracker 프롬프트 템플릿 (NatGeo 실사 + Jack &amp; Annie 고정)</h3>
+      <textarea id="mthFtPrompts" class="code-box tall" readonly>=== [1] non_character — National Geographic 다큐멘터리 실사 (최우선 기본 모드) ===
+PROMPT: National Geographic editorial documentary photograph of [specific historical, scientific, or natural subject — e.g., medieval European stone castle construction with masons, wooden cranes, and bustling courtyard in dramatic golden-hour sunlight / fossilized dinosaur skeleton in a museum or excavation site]. Shot on full-frame 35mm documentary camera, natural cinematic lighting, authentic historical/scientific accuracy, rich real-world textures (stone, weathered wood, iron, linen, soil, fossil grain), shallow depth of field, magazine-grade photorealism.
+NEGATIVE: No text, no captions, no labels, no watermark, no cartoon, no illustration, no watercolor, no 3D CGI look, no modern anachronisms.
 
-=== [2] magic_tree_house_character (style_mode: consistent_storybook_character) ===
-SCENE: Children's storybook illustration of [Jack / Annie / Jack and Annie] from Magic Tree House [action &amp; props only if called for by the scene]. Black and white ink drawing with stippling shading.
+=== [2] magic_tree_house_character — Jack &amp; Annie 2인 고정 가이드/대사 컷 ===
+SCENE: Consistent children's storybook illustration of [Jack / Annie / Jack and Annie] from Magic Tree House [action &amp; props only if explicitly called for by the scene].
 CHARACTER CONSISTENCY:
-- Jack: same young boy in every scene, short hair, round glasses (never missing), recognizable youthful face and child proportions. Match supplied Jack reference illustrations exactly. Explorer clothes/backpack/notebook/pencil only where called for; never add to cropped headshots.
-- Annie: same young girl in every scene, short dark hair with bangs (do not alternate short hair and pigtails), recognizable youthful face and child proportions. Match supplied Annie reference illustrations exactly.
-ART STYLE: Consistent black-and-white children's storybook pen-and-ink illustration; clean fine outlines, gentle cross-hatching and stipple shading, white paper background. No watercolor or colored rendering.
-COMPOSITION: Preserve scene framing and target aspect ratio (e.g., 4:3). Keep all labels and speech text out of the generated image; render them separately in the viewer.
-NEGATIVE: No photorealistic children, no adult proportions, no 3D render, no anime, no watercolor, no color on characters, no swapped identities, no missing Jack glasses, no text, speech bubbles, letters, or watermarks.
+- Jack: same 8-year-old boy in every scene, short hair, round glasses (never missing), recognizable youthful face and child proportions. Match supplied Jack reference exactly. Backpack/notebook/pencil only where called for; never add to cropped headshots.
+- Annie: same 7-year-old girl in every scene, short dark hair with bangs (never alternate short hair and pigtails), recognizable youthful face and child proportions. Match supplied Annie reference exactly.
+ART STYLE: Consistent black-and-white children's storybook pen-and-ink illustration (clean fine outlines, gentle cross-hatching and stipple shading, white paper background) — or locked Fact Tracker house character sheet style matching the project's speech-transcript cards. Keep all speech text and labels out of the image; render text in HTML viewer.
+NEGATIVE: No photorealistic/live-action children, no adult proportions, no 3D render, no anime, no swapped Jack/Annie identities, no missing Jack glasses, no text, speech bubbles, letters, or watermarks.
 
-=== [3] mixed_composite (style_mode: mixed_composite) ===
-SCENE: Photorealistic documentary photography of [nonfiction subject/display], high-resolution scientific educational display. Include [Jack / Annie] as illustrated character annotations interacting visually with the subject.
-CHARACTER CONSISTENCY &amp; ART STYLE: Apply exact black-and-white pen-and-ink stippling consistency rules for Jack/Annie above.
-COMPOSITION: Render museum displays, fossils, animals, and nonfiction subjects photorealistically; composite the black-and-white pen-and-ink illustrated children as separate layers with coherent scale and lighting. Never make the children photorealistic; never make the nonfiction subject cartoon. Keep all labels and speech text out of the generated image.</textarea>
+=== [3] mixed_composite — NatGeo 실사 배경/자료 + 고정 캐릭터 합성 ===
+SCENE: National Geographic documentary photograph of [real-world scientific/historical subject or exhibit], authentic lighting and rich photographic realism. Include [Jack / Annie] as consistent illustrated guide characters positioned cleanly in the foreground/margin with coherent scale.
+COMPOSITION: Render all architecture, artifacts, fossils, animals, and environments as authentic National Geographic photorealistic photography; keep Jack and Annie strictly matched to their locked character reference sheets. Never make the nonfiction subject cartoon; keep all captions and speech text out of the image.</textarea>
       <div class="btn-row">
-        <button class="primary" onclick="copyById('mthFtPrompts', 'stMth')">MTH Fact Tracker 3종 프롬프트 복사</button>
+        <button class="primary" onclick="copyById('mthFtPrompts', 'stMth')">MTH Fact Tracker (NatGeo 실사 + 2인 고정) 프롬프트 복사</button>
+        <a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:var(--teal)">Knights &amp; Castles 레퍼런스 웹 열기 ↗</a>
         <span id="stMth" class="status"></span>
       </div>
     </div>

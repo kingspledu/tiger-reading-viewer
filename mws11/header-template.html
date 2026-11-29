@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>B5 리딩 워크북 헤더 · 스토리맵 템플릿 바이블 · MWS11</title>
+  <style>
+    :root {
+      --bg: #faf5ec;
+      --surface: #fffdf9;
+      --surface-soft: #f1e8dc;
+      --ink: #2c2420;
+      --muted: #6e6259;
+      --accent: #a54524;
+      --accent-soft: #f6e4da;
+      --line: #dfd2c2;
+      --code-bg: #26211e;
+      --code-ink: #f7f1e8;
+      --ok: #2b6e4e;
+      --ok-soft: #e4f3ea;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-underline-offset: 4px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #faf5ecef;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px max(20px, calc((100vw - 1180px)/2));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 14px;
+    }
+    header .brand {
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    header nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    header nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    header nav a:hover { color: var(--accent); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 48px 24px 96px; }
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(30px, 4.5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 12px 0 18px;
+    }
+    .intro { max-width: 820px; font-size: 16.5px; color: var(--muted); margin: 0 0 32px; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-card .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-card .val { font-size: 18px; font-weight: 800; margin-top: 4px; color: var(--ink); }
+    .stat-card .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { margin: 0; font-size: 24px; }
+    .section-head .sub { font-size: 14px; color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: 0 6px 24px rgba(44, 36, 32, 0.05);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #fdf9f2; font-weight: 700; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 24px rgba(44, 36, 32, 0.06);
+    }
+    .preview-head {
+      padding: 14px 20px;
+      background: #fdf9f2;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .preview-body { padding: 16px; background: #fff; }
+    .preview-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #eee5d8;
+    }
+    .preview-foot {
+      padding: 12px 20px;
+      background: #fdf9f2;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .field input, .field textarea {
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .field textarea { min-height: 64px; resize: vertical; }
+
+    .prompt-box {
+      width: 100%;
+      min-height: 360px;
+      resize: vertical;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid #3d3530;
+      border-radius: 12px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button:hover { background: var(--surface-soft); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: #8c371a; }
+    .status { font-size: 13.5px; font-weight: 700; color: var(--ok); }
+
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+    }
+    .checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); }
+
+    @media (max-width: 820px) {
+      .summary-strip, .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="brand">MWS · B5 헤더 템플릿 바이블</span>
+  <nav>
+    <a href="#specs">1. 판형·규격</a>
+    <a href="#ingredients">2. 필수 레퍼런스</a>
+    <a href="#examples">3. 확정 예시</a>
+    <a href="#prompt-builder">4. Google Flow 프롬프트</a>
+    <a href="#postprocess">5. QR·분할 후처리</a>
+    <a href="#qa">6. 검수 체크리스트</a> <span style="color:var(--line)">|</span> <a href="index.html">← 읽기 페이지</a> <a href="characters.html">캐릭터 시트</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">STANDARD PRODUCTION TEMPLATE · V1.0</div>
+  <h1>B5 리딩 워크북<br>1행 헤더 · 2행 스토리맵 제작 템플릿</h1>
+  <p class="intro">
+    읽기 웹페이지(<code>tiger-reading-viewer</code>)의 <strong>이미지 일관성 바이블(<code>characters.html</code>)</strong>을 그대로 유지하면서,
+    <strong>Google Flow (Nano Banana 2.1 · 16:9 · 2K Upscaled)</strong>로 1열 2행 파노라마 헤더와 영문 일러스트 스토리맵을
+    일관되게 대량 제작하기 위한 공식 기준 페이지입니다.
+  </p>
+
+  <div class="summary-strip">
+    <div class="stat-card">
+      <div class="label">교재 판형 단위</div>
+      <div class="val">B5 · 8페이지</div>
+      <div class="sub">2개 파트 = 4워크시트 (읽기+단어)</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Google Flow 설정</div>
+      <div class="val">Nano Banana 2.1</div>
+      <div class="sub">Image · 16:9 · High · x2 · 0 credits</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">마스터 출력 해상도</div>
+      <div class="val">2752 × 1536 (2K)</div>
+      <div class="sub">1행(상단) + 2행(하단) 1열 2행 분할</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">필수 화풍 기준</div>
+      <div class="val">딥펜 선화 + 수채화</div>
+      <div class="sub"><code>characters.html</code> 3종 시트 연동</div>
+    </div>
+  </div>
+
+  <!-- 1. 판형 및 규격 -->
+  <section id="specs">
+    <div class="section-head">
+      <h2>1. 확정 판형 및 분할 규격</h2>
+      <span class="sub">B5 (182 × 257 mm) 인쇄 판형 기준</span>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>픽셀 규격 (2K 기준)</th>
+            <th>B5 배치 크기 (본문폭 152mm)</th>
+            <th>역할 및 디자인 원칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>마스터 원본</strong><br><span class="badge">1열 2행</span></td>
+            <td><code>2752 × 1536</code> (16:9)</td>
+            <td>분할용 원본 파일</td>
+            <td>정중앙 수평 종이 여백(<code>y ≈ 50%</code>)을 기준으로 상·하 2단 구성</td>
+          </tr>
+          <tr>
+            <td><strong>1행 (첫 페이지 헤더)</strong><br><span class="badge ok">p.1 상단</span></td>
+            <td><code>2752 × 780</code> (약 3.53:1)</td>
+            <td>가로 <code>152mm</code> × 세로 <code>43mm</code></td>
+            <td>
+              <strong>끊김 없는 하나의 파노라마 일러스트</strong> 안에<br>
+              ① 좌측 원본 책 표지 ② 중앙 소제목 + 테마 장면 ③ 우측 실제 스캔 가능한 QR 코드 자연 통합
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2행 (마지막 페이지 헤더)</strong><br><span class="badge ok">p.8 마무리</span></td>
+            <td><code>2752 × 756</code> (약 3.64:1)</td>
+            <td>가로 <code>152mm</code> × 세로 <code>42mm</code></td>
+            <td>
+              PPT 박스·표 형태 금지. <strong>손그림 수채화 스토리맵(비주얼 여정 인포그래픽)</strong>으로
+              2개 파트 핵심 사건 4단계를 <strong>영어로만(English Only)</strong> 시각화
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. 필수 레퍼런스 -->
+  <section id="ingredients">
+    <div class="section-head">
+      <h2>2. Google Flow 필수 첨부 레퍼런스 (5종) &amp; Aside 탭 규칙</h2>
+      <span class="sub">매 챕터 제작 시 동일한 5종 구조로 Ingredients 첨부</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">필수 Ingredients 5종</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td><strong>1. 핵심 인물 시트</strong></td>
+              <td><code>sheet1-core-characters.webp</code><br><span style="color:var(--muted);font-size:13px">주인공·선생님·주요 친구들 외형 및 복장 고정</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. 조연·소품 시트</strong></td>
+              <td><code>sheet2-secondary-characters.webp</code><br><span style="color:var(--muted);font-size:13px">장난감·핵심 소품(예: Striker Smith) 디자인 고정</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. 배경·장소 시트</strong></td>
+              <td><code>sheet3-locations-bus.webp</code><br><span style="color:var(--muted);font-size:13px">스쿨버스·학교·거리 수채화 톤 및 구도 고정</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. 원본 책 표지</strong></td>
+              <td><code>book-cover-*.jpg</code><br><span style="color:var(--muted);font-size:13px">실제 출간 원서 표지 (좌측 전경 자연 배치용)</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. 시작 파트 QR 코드</strong></td>
+              <td><code>qr-*.png</code> (세피아 잉크 <code>#2C2420</code> / <code>#FCF8EF</code>)<br><span style="color:var(--muted);font-size:13px">읽기 시작 앵커(예: <code>#2-1</code>)로 연결, 우측 카드 구도 기준</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Aside &amp; Google Flow 작업 규칙</h3>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:10px;font-size:14.5px">
+          <li><strong>Aside 탭(프로젝트) 이름 규칙:</strong><br>
+            <span class="code-inline">[시리즈권수] Ch[장] Header &amp; Infographic</span><br>
+            예: <code>MWS11 Ch2 Header &amp; Infographic</code>, <code>MWS11 Ch3 Header &amp; Infographic</code>
+          </li>
+          <li><strong>생성 모드:</strong> <code>Image</code> → 모델 <code>🍌 Nano Banana 2.1</code></li>
+          <li><strong>비율 / 사고 수준 / 수량:</strong> <code>16:9</code> / <code>Thinking: High</code> / <code>x2</code> (2개 후보 중 최적안 선택)</li>
+          <li><strong>다운로드:</strong> 최적 후보 상세 화면 → <code>More options</code> → <code>Download media</code> → <strong><code>2K Upscaled</code></strong></li>
+          <li><strong>핵심 금지 사항:</strong>
+            좌·중·우 배경색이 나뉘는 3단 분할 금지, 2행 인포그래픽에 사각 PPT 텍스트 박스 나열 금지, 한글 텍스트 혼입 금지(영문 전용).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 확정 레퍼런스 완성 예시 -->
+  <section id="examples">
+    <div class="section-head">
+      <h2>3. 확정 스타일 레퍼런스 예시 (MWS 11 · Chapter 2)</h2>
+      <span class="sub">향후 모든 챕터 제작 시 시각적 기준점으로 사용</span>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-head">
+        <span>마스터 원본 (1열 2행 · 16:9 · 2K 2752×1536)</span>
+        <span class="badge ok">QR 실스캔 교체 완료</span>
+      </div>
+      <div class="preview-body">
+        <img src="assets/headers/mws11_ch2_flow_16x9_2k_master.png" alt="MWS11 Ch2 16:9 2K Master">
+      </div>
+      <div class="preview-foot">
+        파일: <code>mws11_ch2_flow_16x9_2k_master.png</code> — 중앙 종이 여백(<code>y = 780px</code>) 기준으로 상단 1행과 하단 2행으로 정확히 분할됩니다.
+      </div>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-head">
+        <span>1행 분할본 — 첫 페이지 파노라마 헤더 (2752 × 780)</span>
+        <span class="badge">Page 1 Top</span>
+      </div>
+      <div class="preview-body">
+        <img src="assets/headers/mws11_ch2_page1_header_flow.png" alt="Row 1 First Page Header">
+      </div>
+      <div class="preview-foot">
+        원본 책 표지(좌) · <code>characters.html</code> 화풍의 연속 스쿨버스 파노라마 + 소제목(중) · 손그림 테두리 유지 세피아 실스캔 QR(우)
+      </div>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-head">
+        <span>2행 분할본 — 마지막 페이지 영문 일러스트 스토리맵 (2752 × 756)</span>
+        <span class="badge">Page 8 Recap</span>
+      </div>
+      <div class="preview-body">
+        <img src="assets/headers/mws11_ch2_page8_infographic_flow.png" alt="Row 2 Illustrated Story Map">
+      </div>
+      <div class="preview-foot">
+        노란 점선 버스 노선을 따라 4단계 사건·등장인물·소품이 손그림 수채화로 자연스럽게 연결되는 영문 전용 스토리맵 인포그래픽
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Google Flow 프롬프트 빌더 -->
+  <section id="prompt-builder">
+    <div class="section-head">
+      <h2>4. 재사용 Google Flow 마스터 프롬프트 빌더</h2>
+      <span class="sub">아래 항목만 바꾸면 다음 챕터용 프롬프트가 자동 완성됩니다</span>
+    </div>
+    <div class="card">
+      <div class="form-grid">
+        <div class="field">
+          <label>책 제목 / 리본 태그</label>
+          <input id="f_book" value='My Weird School #11: Mrs. Kormel Is Not Normal!' />
+        </div>
+        <div class="field">
+          <label>리본 짧은 표기 (표지 하단)</label>
+          <input id="f_ribbon" value="MWS #11 · READING" />
+        </div>
+        <div class="field">
+          <label>챕터 소제목 (Row 1 메인 타이틀)</label>
+          <input id="f_title" value="Chapter 2: Mrs. Kormel's Secret Language" />
+        </div>
+        <div class="field">
+          <label>파트 범위 / 시작 앵커</label>
+          <input id="f_parts" value="Parts 2-1 & 2-2" />
+        </div>
+        <div class="field">
+          <label>QR 캡션 (시작 파트 앵커)</label>
+          <input id="f_qr" value="Scan to Read · #2-1" />
+        </div>
+        <div class="field">
+          <label>2행 스토리맵 상단 배너 제목</label>
+          <input id="f_maptitle" value="CHAPTER 2 STORY MAP — Parts 2-1 & 2-2" />
+        </div>
+        <div class="field full">
+          <label>Row 1 파노라마 중심 장면 &amp; 말풍선 묘사 (영문)</label>
+          <textarea id="f_row1">a cheerful, lively hand-inked watercolor scene of a sunny suburban street with Mrs. Kormel's yellow school bus (exact bus from sheet3) rolling across the center-left toward the right, driven by Mrs. Kormel (exact design from sheet1: crash helmet, goggles, silver whistle) smiling joyfully, with A.J., Ryan, Michael, and curly-haired Andrea (exact designs from sheet1) peeking out the bus windows laughing and waving. Playful hand-drawn comic speech bubbles near Mrs. Kormel reading "Bingle boo!" and "Limpus kidoodle!".</textarea>
+        </div>
+        <div class="field">
+          <label>Row 2 — Stop 1 (Far Left)</label>
+          <textarea id="f_s1">1. Far Left — "1. Secret Language": Mrs. Kormel (helmet & silver whistle) welcoming A.J. aboard the bus with hand-drawn speech bubbles: "Bingle boo!" (= Hello) and "Limpus kidoodle!" (= Sit down).</textarea>
+        </div>
+        <div class="field">
+          <label>Row 2 — Stop 2 (Mid-Left)</label>
+          <textarea id="f_s2">2. Mid-Left — "2. Show & Share: Letter S": Expressive drawings of Ryan holding an old "light switch", Michael holding a "ball of string", and A.J. proudly holding up his "Striker Smith" superhero action figure (exact toy design from sheet2) with a cheerful starburst callout "2 S's! Extra credit!".</textarea>
+        </div>
+        <div class="field">
+          <label>Row 2 — Stop 3 (Mid-Right)</label>
+          <textarea id="f_s3">3. Mid-Right — "3. Andrea & Spelling Test": Curly-haired Andrea (sheet1) smugly holding up "spelling flash cards" saying "Good morning, Arlo!" while A.J. gasps in comic panic with sweat drops: "I forgot the spelling test!".</textarea>
+        </div>
+        <div class="field">
+          <label>Row 2 — Stop 4 (Far Right)</label>
+          <textarea id="f_s4">4. Far Right — "4. Action Figure vs. Doll": A.J. mischievously holding Striker Smith's sword behind Andrea's head while Ryan and Michael giggle, and Andrea spinning around saying "Nice doll, Arlo!" as A.J. shouts "It's an action figure!".</textarea>
+        </div>
+        <div class="field full">
+          <label>Row 2 흩뿌릴 소품 낙서 키워드 (영문)</label>
+          <input id="f_props" value="crash helmet, whistle, flash cards, action figure" />
+        </div>
+      </div>
+
+      <textarea id="promptOut" class="prompt-box" readonly></textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="copyPrompt()">프롬프트 복사</button>
+        <button onclick="resetDefaults()">Ch2 기본값 복원</button>
+        <span id="copyStatus" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 후처리 표준 -->
+  <section id="postprocess">
+    <div class="section-head">
+      <h2>5. 실제 QR 코드 정밀 교체 &amp; 1열 2행 자동 분할</h2>
+      <span class="sub"><code>process_flow_header.py</code> 표준 실행 절차</span>
+    </div>
+    <div class="card">
+      <p style="margin-top:0">
+        Google Flow에서 <strong>2K Upscaled PNG</strong>를 다운로드한 뒤, 아래 한 줄 명령으로
+        <strong>① 세피아 톤 실제 스캔 가능 QR 코드 교체(손그림 테두리 보존)</strong>와
+        <strong>② 중앙 여백 자동 감지 1행/2행 분할</strong>을 자동으로 완료합니다.
+      </p>
+      <div class="code-block">python process_flow_header.py ^
+  --input "다운로드한_2K_원본.png" ^
+  --url "https://kingspledu.github.io/tiger-reading-viewer/mws11/index.html?v=34#3-1" ^
+  --prefix "mws11_ch3"</div>
+      <p style="margin-bottom:0;font-size:14px;color:var(--muted)">
+        • QR 색상 표준: 전경 <code>#2C2420</code> (세피아 차콜 잉크) · 배경 <code>#FCF8EF</code> (수채화 카드 용지) · 오류 정정 <code>ECC=H</code><br>
+        • 출력 파일 3종 자동 생성: <code>[prefix]_16x9_2k_master.png</code>, <code>[prefix]_page1_header.png</code>, <code>[prefix]_page8_infographic.png</code>
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. QA 체크리스트 -->
+  <section id="qa">
+    <div class="section-head">
+      <h2>6. 최종 납품 전 QA 체크리스트</h2>
+      <span class="sub">모든 챕터에 동일 적용</span>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox"> <span><strong>화풍·캐릭터 일관성:</strong> <code>characters.html</code>의 딥펜 선화·투명 수채화 톤 및 캐릭터 외형(머리·안경·복장·소품)과 일치하는가?</span></li>
+      <li><input type="checkbox"> <span><strong>1행 파노라마 자연스러움:</strong> 좌·중·우 배경이 뚝뚝 끊기지 않고 한 장의 풍경으로 이어지며 책 표지와 QR 카드가 자연스럽게 녹아들었는가?</span></li>
+      <li><input type="checkbox"> <span><strong>2행 일러스트 스토리맵:</strong> 딱딱한 PPT 카드가 아니라, 그림·화살표·말풍선이 어우러진 진짜 일러스트 인포그래픽인가?</span></li>
+      <li><input type="checkbox"> <span><strong>영문 철자 100% 검수:</strong> 제목, 말풍선, 4단계 라벨에 오타·깨진 글자·한글 혼입이 없는가?</span></li>
+      <li><input type="checkbox"> <span><strong>QR 코드 실스캔 확인:</strong> 교체된 세피아 QR 코드의 손그림 테두리가 안 잘렸으며, 휴대폰 카메라로 해당 파트 첫 앵커가 즉시 열리는가?</span></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  const ids = ['f_book','f_ribbon','f_title','f_parts','f_qr','f_maptitle','f_row1','f_s1','f_s2','f_s3','f_s4','f_props'];
+  const defaults = {};
+  ids.forEach(id => { defaults[id] = document.getElementById(id).value; });
+
+  function buildPrompt() {
+    const v = {};
+    ids.forEach(id => { v[id] = document.getElementById(id).value.trim(); });
+    const text = `Flat scanned 2D illustration in the style of a hand-drawn middle-grade graphic novel, laid out as an exact 16:9 composition divided horizontally into 1 column and 2 equal stacked panoramic rows (Row 1 top half = 50% height, Row 2 bottom half = 50% height) separated by a clean thin horizontal off-white paper gutter right at the vertical midpoint so the two halves can be cleanly sliced apart into two wide B5 page headers.
+
+ART STYLE & CHARACTER CONSISTENCY (CRITICAL):
+Match the EXACT character designs, proportions, clothing, facial expressions, yellow school bus & location designs, hand-inked dip-pen linework, and loose translucent watercolor style of the attached 3 reference sheets (sheet1-core-characters, sheet2-secondary-characters, sheet3-locations-bus). Characters have simple, charming Raina Telgemeier-inspired proportions with large expressive eyes, thick expressive eyebrows, playful bean-shaped mouths, crooked grins, and rosy cheek blush. Hand-inked with a dip pen in warm dark sepia-charcoal ink with slightly imperfect wobbly lines and organic stroke variation, colored with loose translucent watercolor washes on textured off-white cold-press paper (#FAF5EC).
+
+=== ROW 1 (TOP HALF — FIRST PAGE PANORAMIC READING HEADER) ===
+ONE single, continuous, seamless wide panoramic watercolor illustration flowing unbroken from the far left edge to the far right edge (NO vertical column dividers, NO boxed-off side panels, NO separate background colors on the left/right).
+- Across the entire width: ${v.f_row1} Warm soft pastel sky, watercolor clouds, neighborhood trees, and drifting whimsy doodles blend seamlessly from left edge to right edge.
+- Naturally integrated on the far left of the continuous watercolor scene: the attached original book cover ("${v.f_book}") illustrated cleanly as a crisp paperback book resting naturally in the left foreground with a gentle watercolor drop shadow and a tiny hand-drawn ribbon tag reading "${v.f_ribbon}".
+- Across the open upper-center watercolor sky: charming, crisp hand-lettered storybook title typography reading:
+  "${v.f_title}"
+  and smaller neat subtitle below it: "${v.f_parts}  •  Reading & Vocabulary".
+- Naturally integrated on the far right of the continuous watercolor scene: a neat, flat, upright square off-white sketchbook card tucked naturally into the right corner of the illustration displaying the attached QR code cleanly with a small hand-lettered caption right underneath: "${v.f_qr}".
+
+=== ROW 2 (BOTTOM HALF — LAST PAGE ILLUSTRATED STORY INFOGRAPHIC, ENGLISH ONLY) ===
+NOT a sterile PowerPoint slide or plain text-box chart! Instead, create ONE rich, lively, continuous hand-illustrated panoramic storybook infographic & visual journey map in the exact same dip-pen ink and translucent watercolor sketchbook style on textured off-white cold-press paper.
+- Small hand-lettered title banner at top-left: "${v.f_maptitle}"
+- A winding hand-drawn yellow dotted path with curved ink arrows weaves smoothly from left to right connecting 4 richly illustrated storybook vignettes featuring the exact characters and props from the reference sheets (ENGLISH TEXT ONLY, 100% accurate spelling):
+  ${v.f_s1}
+  ${v.f_s2}
+  ${v.f_s3}
+  ${v.f_s4}
+- Subtle hand-drawn watercolor prop doodles scattered gently along the winding path (${v.f_props}).
+- STRICT RULE: English text ONLY across the entire image, zero Korean text, zero misspelled words, authentic flat scanned hand-inked watercolor sketchbook artwork.`;
+    document.getElementById('promptOut').value = text;
+  }
+
+  function copyPrompt() {
+    const out = document.getElementById('promptOut');
+    navigator.clipboard.writeText(out.value).then(() => {
+      const st = document.getElementById('copyStatus');
+      st.textContent = '✓ 프롬프트가 클립보드에 복사되었습니다!';
+      setTimeout(() => { st.textContent = ''; }, 2500);
+    });
+  }
+
+  function resetDefaults() {
+    ids.forEach(id => { document.getElementById(id).value = defaults[id]; });
+    buildPrompt();
+  }
+
+  ids.forEach(id => document.getElementById(id).addEventListener('input', buildPrompt));
+  buildPrompt();
+</script>
+</body>
+</html>

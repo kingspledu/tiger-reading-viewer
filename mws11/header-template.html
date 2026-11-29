@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>B5 리딩 워크북 헤더 · 스토리맵 템플릿 바이블 · MWS11</title>
+  <title>리딩 웹사이트 · 캐릭터 바이블 · B5 헤더 통합 제작 템플릿 바이블 · MWS11</title>
   <style>
     :root {
       --bg: #faf5ec;
@@ -40,16 +40,16 @@
       padding: 13px max(20px, calc((100vw - 1180px)/2));
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px 16px;
       align-items: center;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     header .brand {
       font-weight: 800;
       color: var(--accent);
       letter-spacing: -0.01em;
     }
-    header nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    header nav { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
     header nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
     header nav a:hover { color: var(--accent); }
 
@@ -62,18 +62,46 @@
       text-transform: uppercase;
     }
     h1 {
-      font-size: clamp(30px, 4.5vw, 52px);
-      line-height: 1.15;
+      font-size: clamp(30px, 4.5vw, 50px);
+      line-height: 1.16;
       letter-spacing: -0.03em;
       margin: 12px 0 18px;
     }
-    .intro { max-width: 820px; font-size: 16.5px; color: var(--muted); margin: 0 0 32px; }
+    .intro { max-width: 860px; font-size: 16.5px; color: var(--muted); margin: 0 0 28px; }
+
+    .pipeline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(44, 36, 32, 0.05);
+    }
+    .stage-card .stage-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .stage-card h3 { margin: 0 0 6px; font-size: 17px; }
+    .stage-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
     .stat-card {
       background: var(--surface);
@@ -85,7 +113,7 @@
     .stat-card .val { font-size: 18px; font-weight: 800; margin-top: 4px; color: var(--ink); }
     .stat-card .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    section { margin-bottom: 64px; scroll-margin-top: 86px; }
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -106,6 +134,7 @@
       padding: 22px 24px;
       box-shadow: 0 6px 24px rgba(44, 36, 32, 0.05);
     }
+    .card + .card { margin-top: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
@@ -119,6 +148,17 @@
       color: var(--accent);
     }
     .badge.ok { background: var(--ok-soft); color: var(--ok); }
+
+    .callout {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      margin: 16px 0;
+    }
+    .callout strong { color: var(--accent); }
 
     table {
       width: 100%;
@@ -202,6 +242,7 @@
       font-size: 13px;
       line-height: 1.62;
     }
+    .prompt-box.compact { min-height: 220px; }
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
@@ -252,61 +293,258 @@
     .checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); }
 
     @media (max-width: 820px) {
-      .summary-strip, .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .pipeline-strip, .summary-strip, .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <span class="brand">MWS · B5 헤더 템플릿 바이블</span>
+  <span class="brand">TIGER READING · 통합 제작 템플릿 바이블</span>
   <nav>
-    <a href="#specs">1. 판형·규격</a>
-    <a href="#ingredients">2. 필수 레퍼런스</a>
-    <a href="#examples">3. 확정 예시</a>
-    <a href="#prompt-builder">4. Google Flow 프롬프트</a>
-    <a href="#postprocess">5. QR·분할 후처리</a>
-    <a href="#qa">6. 검수 체크리스트</a> <span style="color:var(--line)">|</span> <a href="index.html">← 읽기 페이지</a> <a href="characters.html">캐릭터 시트</a>
+    <a href="#char-bible">1. 캐릭터 바이블</a>
+    <a href="#reading-web">2. 읽기 웹사이트·삽화</a>
+    <a href="#specs">3. B5 헤더 규격</a>
+    <a href="#ingredients">4. 필수 레퍼런스</a>
+    <a href="#examples">5. 확정 예시</a>
+    <a href="#prompt-builder">6. 헤더 프롬프트</a>
+    <a href="#postprocess">7. QR·분할</a>
+    <a href="#qa">8. 통합 QA</a>
+    <span style="color:var(--line)">|</span>
+    <a href="index.html">← 확정 읽기 웹</a>
+    <a href="characters.html">캐릭터 시트</a>
   </nav>
 </header>
 
 <main>
-  <div class="eyebrow">STANDARD PRODUCTION TEMPLATE · V1.0</div>
-  <h1>B5 리딩 워크북<br>1행 헤더 · 2행 스토리맵 제작 템플릿</h1>
+  <div class="eyebrow">OFFICIAL END-TO-END PRODUCTION TEMPLATE · V2.0 (CONFIRMED)</div>
+  <h1>원서 읽기 웹 · 캐릭터 일관성 바이블 ·<br>B5 워크북 헤더 통합 제작 템플릿</h1>
   <p class="intro">
-    읽기 웹페이지(<code>tiger-reading-viewer</code>)의 <strong>이미지 일관성 바이블(<code>characters.html</code>)</strong>을 그대로 유지하면서,
-    <strong>Google Flow (Nano Banana 2.1 · 16:9 · 2K Upscaled)</strong>로 1열 2행 파노라마 헤더와 영문 일러스트 스토리맵을
-    일관되게 대량 제작하기 위한 공식 기준 페이지입니다.
+    새 원서 프로젝트를 시작할 때 <strong>① 캐릭터·배경 일관성 페이지(<code>characters.html</code>) 구축</strong>부터
+    <strong>② 공식 읽기 웹사이트(<code>index.html</code>) 및 전권 삽화 양산</strong>,
+    <strong>③ B5 리딩 워크북 1행 헤더 · 2행 스토리맵 인포그래픽 제작</strong>까지
+    전 공정을 동일한 품질과 화풍으로 재현하기 위한 공식 확정 마스터 템플릿입니다.
   </p>
+
+  <div class="pipeline-strip">
+    <div class="stage-card">
+      <span class="stage-tag">STAGE 1 · 최우선 선행</span>
+      <h3>캐릭터·배경 일관성 바이블</h3>
+      <p>원서 전권 고증 추출 → 아날로그 딥펜·수채화 3종 시트 확정 → 정적 <code>characters.html</code> 공개</p>
+    </div>
+    <div class="stage-card">
+      <span class="stage-tag">STAGE 2 · 공식 읽기 웹</span>
+      <h3>읽기 웹사이트 &amp; 전권 삽화</h3>
+      <p>확정 <code>index.html</code>(한글+영영 단어장 · 1/4 캡션) + 8컷+9번 빈 칸 희생 전략 · 6계정 순환 양산</p>
+    </div>
+    <div class="stage-card">
+      <span class="stage-tag">STAGE 3 · 인쇄 워크북</span>
+      <h3>B5 1행 헤더 · 2행 스토리맵</h3>
+      <p>3종 시트 + 표지 + QR 5종 첨부 → 16:9 2K 파노라마 &amp; 영문 스토리맵 생성 → 실스캔 QR 자동 교체</p>
+    </div>
+  </div>
 
   <div class="summary-strip">
     <div class="stat-card">
-      <div class="label">교재 판형 단위</div>
-      <div class="val">B5 · 8페이지</div>
-      <div class="sub">2개 파트 = 4워크시트 (읽기+단어)</div>
-    </div>
-    <div class="stat-card">
-      <div class="label">Google Flow 설정</div>
-      <div class="val">Nano Banana 2.1</div>
-      <div class="sub">Image · 16:9 · High · x2 · 0 credits</div>
-    </div>
-    <div class="stat-card">
-      <div class="label">마스터 출력 해상도</div>
-      <div class="val">2752 × 1536 (2K)</div>
-      <div class="sub">1행(상단) + 2행(하단) 1열 2행 분할</div>
+      <div class="label">확정 읽기 웹사이트</div>
+      <div class="val">tiger-reading-viewer</div>
+      <div class="sub"><a href="index.html"><code>mws11/index.html</code></a> 공식 기준 확정</div>
     </div>
     <div class="stat-card">
       <div class="label">필수 화풍 기준</div>
       <div class="val">딥펜 선화 + 수채화</div>
-      <div class="sub"><code>characters.html</code> 3종 시트 연동</div>
+      <div class="sub">Raina Telgemeier풍 · 3종 시트 고정</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">삽화 양산 표준</div>
+      <div class="val">8컷 + 9번 여백 희생</div>
+      <div class="sub">워터마크 0% · 코믹 연기 + 영어 SFX</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">B5 헤더 · 스토리맵</div>
+      <div class="val">2752 × 1536 (2K)</div>
+      <div class="sub">Nano Banana 2.1 · 1열 2행 분할</div>
     </div>
   </div>
 
-  <!-- 1. 판형 및 규격 -->
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: 캐릭터·배경 일관성 페이지 제작 템플릿 -->
+  <!-- ===================================================================== -->
+  <section id="char-bible">
+    <div class="section-head">
+      <h2>1. [Stage 1] 캐릭터·배경 일관성 바이블 (<code>characters.html</code>) 제작 템플릿</h2>
+      <span class="sub">새 원서 착수 시 모든 삽화·헤더 제작보다 반드시 먼저 확정하는 기준 단계</span>
+    </div>
+
+    <div class="callout">
+      <strong>핵심 원칙:</strong> 본문 삽화나 워크북 헤더를 단 1장도 먼저 생성하지 않습니다.
+      반드시 <strong>① 원서 전권 텍스트 고증 분석 → ② 3종 레퍼런스 시트 생성·시각 검수 → ③ <code>characters.html</code> 배포</strong>를
+      완료한 뒤, 모든 후속 작업에 이 3종 시트를 첨부(Ingredients)하여 일관성을 잠급니다.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">필수 제작 3종 레퍼런스 시트 규격</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>시트 파일명</th>
+              <th>포함 대상 및 고정 요소</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sheet 1</strong><br><code>sheet1-core-characters.webp</code><br><span class="badge ok">필수</span></td>
+              <td>
+                <strong>핵심 등장인물 4~6명</strong>의 정면·표정·체격·복장·대표 소품 고정.<br>
+                <span style="color:var(--muted);font-size:13px">예(MWS11): A.J., Ryan, Michael(둥근 안경·풀린 신발끈), Andrea(갈색 곱슬머리·손목시계·플래시카드), Emily(금발·파란 눈), Mrs. Kormel(헬멧·은색 호루라기)</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Sheet 2</strong><br><code>sheet2-secondary-characters.webp</code><br><span class="badge ok">필수</span></td>
+              <td>
+                <strong>조연 인물 + 핵심 소품/장난감</strong> 디자인 고정.<br>
+                <span style="color:var(--muted);font-size:13px">오해 방지 고증 명시: Mr. Klutz(완전 민머리 100%), Neil Crouch(100% 완전 착의), Striker Smith(손에 쥐는 소형 플라스틱 장난감, 사람 아님)</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Sheet 3</strong><br><code>sheet3-locations-bus.webp</code><br><span class="badge ok">필수</span></td>
+              <td>
+                <strong>주요 배경 6곳 + 대표 탈것/공간</strong>의 수채화 색감·구도·소품 고정.<br>
+                <span style="color:var(--muted);font-size:13px">예(MWS11): 집 앞 버스 정류장, 노란 스쿨버스 내·외부, 시골길·도랑, 학교 정문(ELLA MENTRY SCHOOL) 등</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">확정 아날로그 딥펜·수채화 5대 프롬프트 원칙</h3>
+        <ol style="margin:0;padding-left:20px;display:grid;gap:9px;font-size:14.5px">
+          <li><strong>부정어(<code>NO</code>/<code>NEVER</code>) 배제:</strong> 금지어 대신 원하는 손그림 질감(<code>slightly imperfect, wobbly lines, uneven ink pressure, visible nib scratch</code>)을 긍정문으로 묘사합니다.</li>
+          <li><strong>역할 분리 서술:</strong> Raina Telgemeier풍 어린이 비율·표정 + 세피아 차콜 딥펜 선화 + 미색 콜드프레스 수채화지(<code>#FAF5EC</code>) 위 투명 수채화 번짐(<code>slight color bleed outside the ink lines</code>, <code>unpainted off-white paper highlights</code>)을 분리 명시합니다.</li>
+          <li><strong>대괄호 카메라 태그 금지:</strong> <code>[LOW-ANGLE SHOT]</code> 같은 대괄호 표기는 이미지에 캡션으로 인쇄될 수 있으므로 자연어(<code>Low-angle shot looking up...</code>)로 작성합니다.</li>
+          <li><strong>과장된 코믹 연기 + 손글씨 영어 SFX:</strong> 땀방울·뽀뽀 놀림·놀란 표정 등 만화적 과장 연출과 손글씨 영어 효과음(<code>POP!</code>, <code>WHOOSH!</code>, <code>BONK!</code>)을 적극 반영하되, 대사 말풍선·패널 번호·외부 캡션은 넣지 않습니다.</li>
+          <li><strong>정적 <code>characters.html</code> 구성 요소:</strong> ① 3종 시트 고해상도 뷰어(클릭 확대) ② 수정·복사 가능한 마스터 프롬프트 ③ 캐릭터별·장소별 영문 스니펫 ④ 시네마틱 앵글/샷 라이브러리 ⑤ 8+1 그리드·QA 원칙.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <h3 style="margin:0">재사용 캐릭터·배경 시트 마스터 프롬프트 템플릿</h3>
+        <span class="badge">Stage 1 · 3종 시트 공용 베이스</span>
+      </div>
+      <textarea id="charMasterPrompt" class="prompt-box compact">Character &amp; location consistency reference sheet for a middle-grade American children's graphic novel, flat scanned 2D sketchbook page on textured off-white cold-press watercolor paper (#FAF5EC).
+Illustrated in an expressive American middle-grade children's comic style inspired by Raina Telgemeier's character proportions, large expressive eyes, thick expressive eyebrows, rosy cheek blush, and exaggerated comic acting.
+Drawn with traditional warm dark sepia-charcoal dip pen with slightly imperfect, wobbly hand-inked lines, uneven ink pressure, and visible nib scratch; painted with loose translucent watercolor washes featuring slight color bleed outside the ink lines, while unpainted off-white paper serves as natural highlights.
+Include neat full-body standing turnaround views and 2-3 exaggerated comic expression busts per character, with clean small hand-lettered English name labels underneath each character. Consistent elementary-school age/height proportions relative to taller adults.
+[INSERT BOOK-SPECIFIC CHARACTER LIST, CLOTHING, CANONICAL PROPS &amp; AGE/HEIGHT NOTES HERE]</textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="copyById('charMasterPrompt', 'charCopyStatus')">캐릭터 시트 프롬프트 복사</button>
+        <a href="characters.html" style="font-size:14px;font-weight:700;color:var(--accent)">MWS11 확정 characters.html 예시 보기 →</a>
+        <span id="charCopyStatus" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: 공식 읽기 웹사이트 확정 템플릿 & 전권 삽화 양산 표준 -->
+  <!-- ===================================================================== -->
+  <section id="reading-web">
+    <div class="section-head">
+      <h2>2. [Stage 2] 공식 읽기 웹사이트 (<code>index.html</code>) 확정 템플릿 &amp; 전권 삽화 양산 표준</h2>
+      <span class="sub"><code>https://kingspledu.github.io/tiger-reading-viewer/mws11/index.html</code> 구조 공식 확정</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">확정 읽기 웹사이트 UI · 레이아웃 표준</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>구성 요소</th>
+              <th>확정 표준 사양</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>상단 고정 컨트롤바</strong></td>
+              <td><code>캐릭터 시트</code> 링크 · <code>파트 목차(&lt;select id="toc"&gt;)</code> · <code>글자 크기 슬라이더(14~50pt, 기본 19pt)</code> · <code>다크 모드</code> 버튼</td>
+            </tr>
+            <tr>
+              <td><strong>장면 교차 구성</strong></td>
+              <td><code>SCENE 번호·문장 수</code> → <code>삽화(&lt;figure class="scene-art"&gt;)</code> → <code>2~3문장 원문</code> → <code>단어·표현 박스</code> → <code>접이식 장면 구성(&lt;details&gt;)</code></td>
+            </tr>
+            <tr>
+              <td><strong>이미지 번호 캡션</strong><br><span class="badge ok">확정</span></td>
+              <td>모든 삽화 하단에 <code>&lt;figcaption&gt;#001&lt;/figcaption&gt;</code> ~ <code>#NNN</code> 표기. 크기는 본문 글자의 <strong>정확히 1/4(<code>font-size: 0.25em</code>)</strong>로 슬라이더·인쇄 크기에 자동 비례.</td>
+            </tr>
+            <tr>
+              <td><strong>단어 · 표현 학습 박스</strong><br><span class="badge ok">확정</span></td>
+              <td>본문 내 핵심 어휘는 <code>&lt;mark title="..."&gt;</code> 호버 툴팁 제공. 하단 <code>.words</code> 박스에는 <strong>① 짧은 한글 문맥 뜻</strong> + <strong>② 쉬운 영영 풀이(<code>.en-def</code>)</strong>를 반드시 함께 수록.</td>
+            </tr>
+            <tr>
+              <td><strong>반응형 · 인쇄 지원</strong></td>
+              <td><code>max-width: 800px</code> 중앙 정렬, 삽화 최대폭 <code>540px</code> 둥근 카드(<code>border-radius: 16px</code>), <code>@media print</code> 시 네비게이션 숨김 및 <code>12pt</code> 최적화.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">전권 삽화 양산 · 워터마크 차단 · QA 표준</h3>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:10px;font-size:14.5px">
+          <li><strong>8컷 + 9번 빈 칸 희생 전략 (워터마크 0%):</strong><br>
+            1:1 3×3 그리드에서 <strong>1~8번 패널만 스토리 장면</strong>으로 사용하고, <strong>9번 패널(우측 하단)은 완전히 비어 있는 미색 수채화 여백</strong>으로 지정해 Google Flow <code>AI</code>/Gemini 워터마크를 격리·폐기합니다.
+          </li>
+          <li><strong>6계정 탭 순환 규칙 (Tab Rotation):</strong><br>
+            Google Flow 6개 계정 탭(<code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>)을 1그리드 생성마다 순차 이동(<code>/u/1/</code> → <code>/u/2/</code> → … → <code>/u/6/</code>)하며 동일 탭 연속 생성을 금지합니다.
+          </li>
+          <li><strong>무손실 원본 저장 &amp; 자동 크롭:</strong><br>
+            썸네일 URL의 <code>=s512-rw</code>/<code>=s1600-rw</code>를 <code>=s0</code>으로 치환해 원본 PNG(<code>1024×1024</code>)를 저장하고, <code>crop_and_deploy_grid.py</code>로 여백 자동 감지 후 <code>scene_NNN.webp</code>(quality 92) 변환 및 <code>index.html</code> 자동 반영.
+          </li>
+          <li><strong>4대 시각 검수(QA) &amp; 재생성 기준:</strong><br>
+            모든 그리드를 직접 시각 검수하여 ① 얼굴·안경 뭉개짐 ② 손가락 왜곡 ③ 소품·SFX 철자 오류 ④ 캐릭터 일관성 이탈 여부를 판정합니다.<br>
+            <span style="color:var(--muted);font-size:13.5px">• 1~2컷 불량 → 다음 탭에서 1024px 1:1 단독 재생성 후 덮어쓰기<br>• 3컷 이상 불량 → 다음 탭에서 그리드 전체 재생성</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <h3 style="margin:0">재사용 8컷(+9번 빈 칸) 본문 삽화 그리드 마스터 프롬프트</h3>
+        <span class="badge">Stage 2 · Google Flow 1:1 3×3 표준</span>
+      </div>
+      <textarea id="sceneGridPrompt" class="prompt-box compact">A clean 1:1 3x3 graphic novel storyboard grid of 9 equal square panels separated by crisp off-white paper gutters, illustrated in an expressive American middle-grade children's sketchbook style inspired by Raina Telgemeier's character proportions and exaggerated comic acting. Drawn with traditional sepia-charcoal dip pen with slightly imperfect, wobbly lines, uneven ink pressure, and visible nib scratch, painted with loose translucent watercolor washes on textured off-white cold-press paper with slight color bleed outside the ink lines; unpainted off-white paper serves as natural highlights. Match exact character designs and locations from the attached 3 reference sheets (sheet1, sheet2, sheet3). Include bold hand-lettered English comic sound effects integrated into the artwork, with completely wordless acting (zero speech bubbles, zero panel numbers, zero captions).
+
+Panel 1 (Top-Left): [Scene N+0 — camera angle in natural prose, exaggerated comic expression, action, short English SFX]
+Panel 2 (Top-Center): [Scene N+1]
+Panel 3 (Top-Right): [Scene N+2]
+Panel 4 (Middle-Left): [Scene N+3]
+Panel 5 (Middle-Center): [Scene N+4]
+Panel 6 (Middle-Right): [Scene N+5]
+Panel 7 (Bottom-Left): [Scene N+6]
+Panel 8 (Bottom-Center): [Scene N+7]
+Panel 9 (Bottom-Right): Completely blank empty textured off-white cold-press watercolor paper square, pure clean empty margin space with zero drawings, zero borders, and zero marks.</textarea>
+      <div class="btn-row">
+        <button class="primary" onclick="copyById('sceneGridPrompt', 'sceneCopyStatus')">8+1 삽화 그리드 프롬프트 복사</button>
+        <a href="index.html" style="font-size:14px;font-weight:700;color:var(--accent)">확정 읽기 웹사이트 (252/252 완주본) 열기 →</a>
+        <span id="sceneCopyStatus" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: B5 리딩 워크북 1행 헤더 · 2행 스토리맵 제작 템플릿 -->
+  <!-- ===================================================================== -->
+
+  <!-- 3. 판형 및 규격 -->
   <section id="specs">
     <div class="section-head">
-      <h2>1. 확정 판형 및 분할 규격</h2>
-      <span class="sub">B5 (182 × 257 mm) 인쇄 판형 기준</span>
+      <h2>3. [Stage 3] B5 워크북 헤더 · 스토리맵 확정 판형 및 분할 규격</h2>
+      <span class="sub">B5 (182 × 257 mm) 인쇄 판형 기준 · 1열 2행 파노라마</span>
     </div>
     <div class="card">
       <table>
@@ -348,11 +586,11 @@
     </div>
   </section>
 
-  <!-- 2. 필수 레퍼런스 -->
+  <!-- 4. 필수 레퍼런스 -->
   <section id="ingredients">
     <div class="section-head">
-      <h2>2. Google Flow 필수 첨부 레퍼런스 (5종) &amp; Aside 탭 규칙</h2>
-      <span class="sub">매 챕터 제작 시 동일한 5종 구조로 Ingredients 첨부</span>
+      <h2>4. Google Flow 필수 첨부 레퍼런스 (5종) &amp; Aside 탭 규칙</h2>
+      <span class="sub">매 챕터 헤더·스토리맵 제작 시 동일한 5종 구조로 Ingredients 첨부</span>
     </div>
     <div class="grid-2">
       <div class="card">
@@ -361,7 +599,7 @@
           <tbody>
             <tr>
               <td><strong>1. 핵심 인물 시트</strong></td>
-              <td><code>sheet1-core-characters.webp</code><br><span style="color:var(--muted);font-size:13px">주인공·선생님·주요 친구들 외형 및 복장 고정</span></td>
+              <td><code>sheet1-core-characters.webp</code><br><span style="color:var(--muted);font-size:13px">Stage 1에서 확정한 주인공·선생님·주요 친구들 외형 고정</span></td>
             </tr>
             <tr>
               <td><strong>2. 조연·소품 시트</strong></td>
@@ -377,7 +615,7 @@
             </tr>
             <tr>
               <td><strong>5. 시작 파트 QR 코드</strong></td>
-              <td><code>qr-*.png</code> (세피아 잉크 <code>#2C2420</code> / <code>#FCF8EF</code>)<br><span style="color:var(--muted);font-size:13px">읽기 시작 앵커(예: <code>#2-1</code>)로 연결, 우측 카드 구도 기준</span></td>
+              <td><code>qr-*.png</code> (세피아 잉크 <code>#2C2420</code> / <code>#FCF8EF</code>)<br><span style="color:var(--muted);font-size:13px">확정 읽기 웹 시작 앵커(예: <code>#2-1</code>)로 연결, 우측 카드 구도 기준</span></td>
             </tr>
           </tbody>
         </table>
@@ -386,8 +624,8 @@
         <h3 style="margin-top:0">Aside &amp; Google Flow 작업 규칙</h3>
         <ul style="margin:0;padding-left:18px;display:grid;gap:10px;font-size:14.5px">
           <li><strong>Aside 탭(프로젝트) 이름 규칙:</strong><br>
-            <span class="code-inline">[시리즈권수] Ch[장] Header &amp; Infographic</span><br>
-            예: <code>MWS11 Ch2 Header &amp; Infographic</code>, <code>MWS11 Ch3 Header &amp; Infographic</code>
+            • 본문 8+1 삽화 양산용: <span class="code-inline">01 [권수]</span> ~ <span class="code-inline">06 [권수]</span> (예: <code>01 MWS11</code> ~ <code>06 MWS11</code>)<br>
+            • B5 헤더·스토리맵용: <span class="code-inline">[시리즈권수] Ch[장] Header &amp; Infographic</span> (예: <code>MWS11 Ch2 Header &amp; Infographic</code>)
           </li>
           <li><strong>생성 모드:</strong> <code>Image</code> → 모델 <code>🍌 Nano Banana 2.1</code></li>
           <li><strong>비율 / 사고 수준 / 수량:</strong> <code>16:9</code> / <code>Thinking: High</code> / <code>x2</code> (2개 후보 중 최적안 선택)</li>
@@ -400,10 +638,10 @@
     </div>
   </section>
 
-  <!-- 3. 확정 레퍼런스 완성 예시 -->
+  <!-- 5. 확정 레퍼런스 완성 예시 -->
   <section id="examples">
     <div class="section-head">
-      <h2>3. 확정 스타일 레퍼런스 예시 (MWS 11 · Chapter 2)</h2>
+      <h2>5. 확정 스타일 레퍼런스 예시 (MWS 11 · Chapter 2)</h2>
       <span class="sub">향후 모든 챕터 제작 시 시각적 기준점으로 사용</span>
     </div>
 
@@ -447,10 +685,10 @@
     </div>
   </section>
 
-  <!-- 4. Google Flow 프롬프트 빌더 -->
+  <!-- 6. Google Flow 프롬프트 빌더 -->
   <section id="prompt-builder">
     <div class="section-head">
-      <h2>4. 재사용 Google Flow 마스터 프롬프트 빌더</h2>
+      <h2>6. 재사용 Google Flow 헤더 · 스토리맵 마스터 프롬프트 빌더</h2>
       <span class="sub">아래 항목만 바꾸면 다음 챕터용 프롬프트가 자동 완성됩니다</span>
     </div>
     <div class="card">
@@ -514,10 +752,10 @@
     </div>
   </section>
 
-  <!-- 5. 후처리 표준 -->
+  <!-- 7. 후처리 표준 -->
   <section id="postprocess">
     <div class="section-head">
-      <h2>5. 실제 QR 코드 정밀 교체 &amp; 1열 2행 자동 분할</h2>
+      <h2>7. 실제 QR 코드 정밀 교체 &amp; 1열 2행 자동 분할</h2>
       <span class="sub"><code>process_flow_header.py</code> 표준 실행 절차</span>
     </div>
     <div class="card">
@@ -537,18 +775,19 @@
     </div>
   </section>
 
-  <!-- 6. QA 체크리스트 -->
+  <!-- 8. 전 공정 통합 QA 체크리스트 -->
   <section id="qa">
     <div class="section-head">
-      <h2>6. 최종 납품 전 QA 체크리스트</h2>
-      <span class="sub">모든 챕터에 동일 적용</span>
+      <h2>8. 전 공정 최종 납품 QA 체크리스트</h2>
+      <span class="sub">Stage 1 (캐릭터 바이블) → Stage 2 (읽기 웹사이트) → Stage 3 (B5 헤더·스토리맵)</span>
     </div>
     <ul class="checklist">
-      <li><input type="checkbox"> <span><strong>화풍·캐릭터 일관성:</strong> <code>characters.html</code>의 딥펜 선화·투명 수채화 톤 및 캐릭터 외형(머리·안경·복장·소품)과 일치하는가?</span></li>
-      <li><input type="checkbox"> <span><strong>1행 파노라마 자연스러움:</strong> 좌·중·우 배경이 뚝뚝 끊기지 않고 한 장의 풍경으로 이어지며 책 표지와 QR 카드가 자연스럽게 녹아들었는가?</span></li>
-      <li><input type="checkbox"> <span><strong>2행 일러스트 스토리맵:</strong> 딱딱한 PPT 카드가 아니라, 그림·화살표·말풍선이 어우러진 진짜 일러스트 인포그래픽인가?</span></li>
-      <li><input type="checkbox"> <span><strong>영문 철자 100% 검수:</strong> 제목, 말풍선, 4단계 라벨에 오타·깨진 글자·한글 혼입이 없는가?</span></li>
-      <li><input type="checkbox"> <span><strong>QR 코드 실스캔 확인:</strong> 교체된 세피아 QR 코드의 손그림 테두리가 안 잘렸으며, 휴대폰 카메라로 해당 파트 첫 앵커가 즉시 열리는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 1] 3종 레퍼런스 시트 &amp; <code>characters.html</code> 확정:</strong> 원작 고증(체격·복장·소품·예외 설정)이 100% 반영된 3종 시트와 복사 가능한 마스터 프롬프트가 배포되었는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 2] 읽기 웹사이트 규격 일치:</strong> 확정 <code>index.html</code> 템플릿에 2~3문장 원문, 한글+영영 단어장, 호버 툴팁, 1/4 크기 이미지 번호 캡션(<code>#001</code>~<code>#NNN</code>), 다크 모드·글자 슬라이더가 모두 정상 작동하는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 2] 전권 삽화 워터마크 0% &amp; 4대 시각 검수:</strong> 모든 그리드의 9번 칸을 비워 워터마크를 차단했고, 얼굴·안경·손·SFX 철자·캐릭터 일관성 불량 컷을 전부 재생성했는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 3] 1행 파노라마 자연스러움:</strong> 좌·중·우 배경이 뚝뚝 끊기지 않고 한 장의 풍경으로 이어지며 책 표지와 QR 카드가 자연스럽게 녹아들었는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 3] 2행 일러스트 스토리맵 &amp; 영문 철자 100%:</strong> 딱딱한 PPT 카드가 아니라 그림·화살표·말풍선이 어우러진 영문 전용 스토리맵이며 오타·한글 혼입이 없는가?</span></li>
+      <li><input type="checkbox"> <span><strong>[Stage 3] QR 코드 실스캔 확인:</strong> 교체된 세피아 QR 코드의 손그림 테두리가 안 잘렸으며, 휴대폰 카메라로 확정 읽기 웹의 해당 파트 첫 앵커가 즉시 열리는가?</span></li>
     </ul>
   </section>
 </main>
@@ -588,13 +827,17 @@ NOT a sterile PowerPoint slide or plain text-box chart! Instead, create ONE rich
     document.getElementById('promptOut').value = text;
   }
 
-  function copyPrompt() {
-    const out = document.getElementById('promptOut');
+  function copyById(textareaId, statusId) {
+    const out = document.getElementById(textareaId);
     navigator.clipboard.writeText(out.value).then(() => {
-      const st = document.getElementById('copyStatus');
+      const st = document.getElementById(statusId);
       st.textContent = '✓ 프롬프트가 클립보드에 복사되었습니다!';
       setTimeout(() => { st.textContent = ''; }, 2500);
     });
+  }
+
+  function copyPrompt() {
+    copyById('promptOut', 'copyStatus');
   }
 
   function resetDefaults() {

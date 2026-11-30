@@ -755,44 +755,52 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
   <!-- ===================================================================== -->
   <section id="mth-ft">
     <div class="section-head">
-      <h2>★ 시리즈 분기 규칙: Magic Tree House Fact Tracker 전용 (웹 템플릿 · NatGeo 실사 · 캐릭터 고정)</h2>
-      <span class="sub">공식 레퍼런스: <a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener"><code>knights-castles-fact-reader</code> ↗</a> · National Geographic급 실사 기준</span>
+      <h2>★ 시리즈 분기 규칙: Magic Tree House Fact Tracker 공식 템플릿 V2.0 (확정)</h2>
+      <span class="sub">공식 확정 템플릿: <a href="https://kingspledu.github.io/mummies-pyramids-fact-reader/" target="_blank" rel="noopener"><code>mummies-pyramids-fact-reader</code> ↗</a> · 순수 NatGeo 실사 + 8대 감정 원형 이모티콘</span>
     </div>
 
     <div class="callout teal">
-      <strong>공식 레퍼런스 확정:</strong> 대상 도서가 <strong>Magic Tree House Fact Tracker 시리즈</strong>인 경우,
-      웹페이지 UI·학습 구조는 <a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener"><strong>Knights and Castles Fact Reader (<code>kingspledu.github.io/knights-castles-fact-reader/</code>)</strong></a>를 공식 레퍼런스로 삼으며,
-      본문 논픽션 이미지는 <strong>National Geographic 매거진에 실릴 법한 고해상도 다큐멘터리 실사 사진</strong>을 기준으로 생성합니다.
+      <strong>공식 Fact Tracker 템플릿 V2.0 확정:</strong> 대상 도서가 <strong>Magic Tree House Fact Tracker 시리즈</strong>인 경우,
+      <a href="https://kingspledu.github.io/mummies-pyramids-fact-reader/" target="_blank" rel="noopener"><strong>Mummies and Pyramids Fact Reader (<code>kingspledu.github.io/mummies-pyramids-fact-reader/</code>)</strong></a>를 공식 표준 템플릿으로 확정합니다.
+      <strong>본문 삽화는 100% 순수 National Geographic 다큐멘터리 실사 사진</strong>(2~3문장마다 1장면 · 삽화 우선 배치 · 3×3 8+1 그리드 · `max-width: 360px` 화질 최적화)으로 통일하고,
+      <strong>Jack·Annie 캐릭터는 발언 카드(`.speech-transcript`) 좌측에 문맥별 8대 감정 원형 이모티콘(`64×64px`)</strong>으로 분리 배치합니다.
     </div>
 
     <div class="card">
-      <h3>My Weird School vs. Magic Tree House Fact Tracker 핵심 차이 비교</h3>
+      <h3>My Weird School vs. Magic Tree House Fact Tracker (V2.0 확정) 핵심 차이 비교</h3>
       <table>
         <thead>
           <tr>
             <th>항목</th>
             <th>My Weird School (MWS) 시리즈</th>
-            <th>Magic Tree House Fact Tracker 시리즈</th>
+            <th>Magic Tree House Fact Tracker 시리즈 (V2.0 확정)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>공식 웹 레퍼런스</strong></td>
+            <td><strong>공식 웹 템플릿</strong></td>
             <td><a href="mws11/index.html"><code>tiger-reading-viewer/mws11/index.html</code></a><br><span style="color:var(--muted);font-size:13px">장면별 2~3문장 교차 + 하단 <code>.words</code> 박스 + 1/4 크기 <code>#NNN</code> 캡션</span></td>
-            <td><a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener"><code>knights-castles-fact-reader/</code> ↗</a><br><span style="color:var(--muted);font-size:13px">PWA 앱 설치 · 문단 라벨(<code>A/B/C</code>)+문장 번호(<code>¹²³</code>) · 클릭 펼침 단어(<code>.vocab-word</code>) · 팩트체크 각주(<code>주1</code>/<code>.fact-notes</code>) · 잭/애니 대사(<code>.speech-transcript</code>)</span></td>
+            <td><a href="https://kingspledu.github.io/mummies-pyramids-fact-reader/" target="_blank" rel="noopener"><code>mummies-pyramids-fact-reader/</code> ↗</a> <span class="badge ok">V2.0 확정</span><br><span style="color:var(--muted);font-size:13px">PWA 앱 설치 · 문단 라벨(<code>A/B/C</code>)+문장 번호(<code>¹²³</code>) · 클릭 펼침 단어(<code>.vocab-word</code>) · 팩트체크 각주(<code>주1</code>/<code>.fact-notes</code>) · 삽화 우선 배치 + 좌측 원형 감정 이모티콘 발언 카드(<code>.speech-transcript</code>)</span></td>
           </tr>
           <tr>
-            <td><strong>캐릭터 고정 범위</strong></td>
-            <td>권별 등장인물 10~12명 + 배경 6곳을 <strong>매 권 3종 시트</strong>로 신규 구축</td>
-            <td><strong>전 시리즈 공통 2인 고정 (<code>jack</code>, <code>annie</code>)</strong> — 매 권 새 캐릭터 시트 제작 불필요. 공식 잭·애니 레퍼런스를 전권 재사용하고 장면 요구 시에만 탐험복·배낭·수첩 등 소품 추가(크롭 얼굴 컷에는 소품 미추가).<br><span style="color:var(--teal);font-weight:700">★ 예외 규칙:</span> Jack·Annie 일관성용 캐릭터 시트를 <strong>새로 생성해야 할 경우에는 3×3 그리드로 만들지 말고 캐릭터 시트만 단독으로 생성</strong>합니다(단, Google Flow 6개 탭 순환 규칙은 동일 준수).</td>
+            <td><strong>장면 밀도 · 표시 순서</strong><br><span class="badge teal">확정 규칙</span></td>
+            <td>2~3문장 = 1장면 · 삽화 먼저 → 본문</td>
+            <td><strong>웹페이지 모든 텍스트의 2~3문장마다 1장면 이미지 삽입</strong> · <strong><code>[삽화 이미지 먼저] → [해당 내용 본문 텍스트]</code> 순서 고정</strong>.</td>
           </tr>
           <tr>
-            <td><strong>화풍 · 이미지 기준</strong></td>
+            <td><strong>본문 삽화 화풍 · 크기</strong><br><span class="badge teal">확정 규칙</span></td>
             <td>전 장면 단일 통일 화풍:<br>세피아 딥펜 + 투명 수채화 (Raina Telgemeier풍 코믹 연기)</td>
-            <td><strong>본문 삽화 = 100% 순수 National Geographic 실사 + 발언 좌측 원형 아바타 분리</strong>:<br>
-              ① <strong>본문 장면 삽화 (<code>scene_NNN.webp</code>)</strong> → <strong>100% 순수 National Geographic 다큐멘터리 실사 사진</strong> (본문 삽화 안에 Jack·Annie 캐릭터를 넣지 않음 — 일관성 이탈 방지 및 다큐멘터리 몰입감 극대화)<br>
-              ② <strong>Jack·Annie 발언 카드 (<code>.speech-transcript</code>)</strong> → 공식 캐릭터 시트(<code>jack-sheet.webp</code>, <code>annie-sheet.webp</code>)에서 얼굴만 크롭한 <strong>원형 프레임 아이콘(<code>icon-jack.webp</code>, <code>icon-annie.webp</code>, <code>56×56px</code>)</strong>을 각 아이들의 발언 좌측에 배치
-            </td>
+            <td><strong>본문 장면 삽화 (<code>scene_NNN.webp</code>) = 100% 순수 National Geographic 다큐멘터리 실사 전용</strong> (본문 삽화 내 Jack·Annie 캐릭터 합성 전면 배제).<br>
+              • <strong>생성</strong>: 3×3 그리드(1~8번 실제 장면 + <strong>9번 우측 하단 완전 공백 워터마크 격리</strong>)<br>
+              • <strong>크롭·표시</strong>: 원본 가로 해상도 무손실 크롭(<code>~435×243px</code>, WebP q94) → 업스케일 번짐 0% 최적 표시 크기(데스크톱 <code>max-width: 360px</code>, 모바일 <code>320px</code>, 클릭 시 원본 새 탭 확대)</td>
+          </tr>
+          <tr>
+            <td><strong>Jack &amp; Annie 캐릭터 시트 · 감정 이모티콘</strong><br><span class="badge teal">확정 규칙</span></td>
+            <td>권별 등장인물 10~12명 + 배경 6곳을 <strong>매 권 3종 시트</strong>로 신규 구축</td>
+            <td><strong>전 시리즈 공통 2인 고정 (<code>jack-sheet.webp</code>, <code>annie-sheet.webp</code>)</strong>:<br>
+              • 캐릭터 시트를 새로 생성할 경우 <strong>3×3 그리드로 만들지 않고 단독 컷으로 생성</strong>(Flow 6탭 순환 준수)<br>
+              • 캐릭터 시트를 레퍼런스(Ingredients)로 <strong>각 8대 감정(총 16종: <code>happy</code>, <code>surprised</code>, <code>curious</code>, <code>explaining</code>, <code>excited</code>, <code>sad</code>, <code>amazed</code>, <code>serious</code>) 원형 이모티콘(<code>256×256</code> WebP)</strong> 제작<br>
+              • 모든 발언 카드(<code>.speech-transcript</code>) <strong>좌측 원형 프레임(<code>64×64px</code>, <code>border-radius: 50%</code>, 골드 테두리) + 우측 발언 텍스트</strong> 배치 (공동 발언 시 2인 페어)</td>
           </tr>
           <tr>
             <td><strong>이미지 내 텍스트 · SFX</strong></td>
@@ -800,14 +808,9 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
             <td><strong>이미지 내 텍스트 · 캡션 · 말풍선 · SFX 전면 금지.</strong> 모든 캡션(<code>&lt;figcaption&gt;</code>)·팩트체크 각주·잭/애니 대사는 뷰어 HTML/CSS 레이어에서 별도 렌더링.</td>
           </tr>
           <tr>
-            <td><strong>장면 배치 밀도 · 비율</strong><br><span class="badge teal">필수 규칙</span></td>
-            <td>전 장면 2~3문장 = 1장면 · 1:1 통일 (3×3 그리드 8컷 + 9번 빈 칸 워터마크 희생)</td>
-            <td><strong>웹페이지 모든 텍스트의 2~3문장마다 1장면 이미지 삽입</strong> · <strong>1:1 3×3 그리드 생성 (1~8번 실제 장면 + 9번째 우측 하단 칸은 워터마크 격리용 완전 빈 칸)</strong> → 1~8번 컷만 크롭해 <code>410×410</code> 썸네일(+ 클릭 원본 확대)로 워터마크 0% 배치.</td>
-          </tr>
-          <tr>
-            <td><strong>생성 방식 · 탭 순환</strong><br><span class="badge teal">필수 규칙</span></td>
+            <td><strong>생성 방식 · 탭 순환</strong><br><span class="badge teal">확정 규칙</span></td>
             <td>Google Flow 6계정 탭 순환 · 1그리드(8+1) 단위 생성</td>
-            <td><strong>Aside 6개 탭 네이밍 · 1생성(1그리드=8+1)/탭 엄격 순환</strong>:<br>Aside 브라우저에서 6개 계정 탭을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>으로 네이밍 고정하고, <strong>이미지를 1개(3×3 그리드 1장) 생성할 때마다 반드시 다음 탭(<code>01 → 02 → 03 → 04 → 05 → 06 → 01</code>)으로 순환</strong>(동일 탭 연속 생성 금지 · 계정 쿼터 분산 및 안정적 양산).</td>
+            <td><strong>Aside 6개 탭 네이밍 · 1생성/탭 엄격 순환</strong>:<br>Aside 브라우저 6개 탭을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>으로 고정하고, <strong>1개 생성마다 반드시 다음 탭(<code>01 → 02 → 03 → 04 → 05 → 06 → 01</code>)으로 순환</strong>(지연·실패 시 다음 순번 탭으로 즉시 로테이션).</td>
           </tr>
         </tbody>
       </table>
@@ -815,76 +818,62 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
 
     <div class="grid-2" style="margin-top:20px">
       <div class="card">
-        <h3>1. Fact Tracker 웹 구조 레퍼런스 (<code>knights-castles-fact-reader</code>)</h3>
+        <h3>1. Fact Tracker 공식 웹 구조 (<code>mummies-pyramids-fact-reader</code>)</h3>
         <ul class="clean">
-          <li><strong>PWA &amp; 플로팅 독서 바:</strong> <code>manifest.webmanifest</code> + <code>pwa.js</code>로 앱 설치 지원, 상단 <code>READ · THE READING ROOM</code>과 플로팅 목차·글자 크기(<code>14~50pt</code>, <code>A−/A+</code>)·다크 테마(<code>◐ 테마</code>) 제공.</li>
-          <li><strong>문단·문장 정밀 번호 체계:</strong> 각 문단에 <code>A, B, C...</code> 라벨(<code>.paragraph-label</code>), 모든 문장 앞에 위첨자 번호(<code>¹ ² ³</code>, <code>.sentence-number</code>)를 부여해 교실 수업·지문 참조에 최적화.</li>
-          <li><strong>인라인 클릭 어휘(<code>.vocab-word</code>):</strong> 밑줄 친 단어를 클릭하면 문장 바로 아래에 <code>.vocab-definition</code>(한글 뜻 + 영문 설명)이 토글로 펼쳐짐.</li>
-          <li><strong>팩트체크 각주(<code>.fact-ref</code> → <code>.fact-notes</code>):</strong> 역사·과학적 보완이 필요한 문장에 <code>주1</code>, <code>주2</code>를 달고 장 하단에 검증 근거 링크(<code>.fact-sources</code>) 수록.</li>
-          <li><strong>클릭 확대 도판 &amp; 캡션:</strong> 모든 <code>&lt;figure&gt;</code>는 <code>&lt;a target="_blank"&gt;</code>로 고해상도 원본을 열 수 있으며, 아래에 명확한 설명 캡션(<code>&lt;figcaption&gt;</code>)을 표시.</li>
+          <li><strong>PWA &amp; 플로팅 독서 바:</strong> <code>manifest.webmanifest</code> + <code>pwa.js</code> + <code>sw.js</code>로 앱 설치 지원, 상단 <code>READ · THE READING ROOM</code>과 플로팅 목차·글자 크기(<code>14~50pt</code>, <code>A−/A+</code>)·다크 테마(<code>◐ 테마</code>) 제공.</li>
+          <li><strong>삽화 우선 배치 + 정밀 번호 체계:</strong> 2~3문장마다 <code>[삽화 먼저] → [해당 내용 본문]</code> 순서로 배치하고, 각 문단에 <code>A, B, C...</code> 라벨(<code>.paragraph-label</code>), 모든 문장 앞에 위첨자 번호(<code>¹ ² ³</code>, <code>.sentence-number</code>) 부여.</li>
+          <li><strong>인라인 클릭 어휘(<code>.vocab-word</code>):</strong> 밑줄 친 단어를 클릭하면 문장 바로 아래에 <code>.vocab-definition</code>(한글 문맥 뜻 + 쉬운 영영 풀이) 토글.</li>
+          <li><strong>팩트체크 각주(<code>.fact-ref</code> → <code>.fact-notes</code>):</strong> 역사·과학적 보완이 필요한 문장에 <code>주1</code>, <code>주2</code>를 달고 장 하단에 박물관·백과사전 검증 출처 링크(<code>.fact-sources</code>) 수록.</li>
+          <li><strong>화질 최적화 도판 &amp; 원형 감정 아바타:</strong> 본문 도판은 <code>max-width: 360px</code>(모바일 <code>320px</code>) 중앙 배치 + 클릭 시 원본 확대, Jack·Annie 발언은 좌측 <code>64×64px</code> 원형 감정 이모티콘 + 우측 텍스트 플렉스 카드.</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>2. National Geographic 실사 기준 &amp; Jack · Annie 2인 고정 규칙</h3>
+        <h3>2. 순수 NatGeo 실사 기준 &amp; 8대 감정 원형 이모티콘 규격</h3>
         <ul class="clean">
-          <li><strong>본문 논픽션 이미지 = National Geographic 다큐멘터리 실사:</strong><br>
-            역사 건축물·기사 갑옷·공룡 화석·자연 생태·인물 생활사 등 모든 논픽션 주제는 <strong>실제 National Geographic 사진작가가 현장에서 35mm/85mm DSLR로 촬영한 듯한 초고화질 다큐멘터리 실사</strong>로 생성합니다. 자연광·골든아워·역사적 고증·실제 직물/석재/금속/화석 질감을 살리며 만화·수채화·3D CG·텍스트·워터마크를 전면 배제합니다.
+          <li><strong>본문 장면 = 100% 순수 National Geographic 실사:</strong><br>
+            역사 건축물·유물·박물관 전시·고대 생활사·자연 생태 등 모든 본문 장면은 <strong>실제 National Geographic 사진작가가 35mm/85mm DSLR로 촬영한 듯한 다큐멘터리 실사</strong>로 생성하며, 본문 삽화 내 Jack·Annie 인물 합성·만화·텍스트·워터마크를 전면 배제합니다.
           </li>
-          <li><strong><code>jack</code> (잭) 고정 기준:</strong><br>
-            매 장면 동일한 소년 얼굴·어린이 체격 비율, 짧은 머리, <strong>둥근 안경(절대 누락 금지)</strong>. 탐험복·배낭·수첩·연필은 장면이 요구할 때만 표시(크롭 얼굴 컷에는 소품 미추가).
+          <li><strong><code>jack</code> · <code>annie</code> 캐릭터 시트 단독 생성 예외:</strong><br>
+            새 권의 탐험 복장에 맞춰 캐릭터 시트를 신규 제작해야 할 때는 공식 레퍼런스 시트를 Ingredients로 첨부해 <strong>그리드가 아닌 단독 컷</strong>으로 생성합니다(Jack: 웨이브 갈색 머리·둥근 안경 절대 고정 / Annie: 앞머리 있는 웨이브 갈색 머리 고정).
           </li>
-          <li><strong><code>annie</code> (애니) 고정 기준:</strong><br>
-            매 장면 동일한 소녀 얼굴·어린이 체격 비율, <strong>앞머리 있는 짧은 어두운 머리</strong> 고정(단발↔양갈래 혼용 금지). 탐험복·가방은 장면 요구 시만 표시.
-          </li>
-          <li><strong><code>mixed_composite</code> 합성 원칙:</strong><br>
-            배경과 과학/역사 자료는 100% NatGeo 실사로 유지하고, 고정 캐릭터 잭·애니만 일관된 캐릭터 스타일로 자연스럽게 합성합니다(과학 자료 만화화 금지 · 캐릭터 얼굴/비율 붕괴 금지).
+          <li><strong>8대 감정 원형 이모티콘(16종) 매핑 표준:</strong><br>
+            <code>happy</code>(즐거움) · <code>surprised</code>(놀람: Yikes/Oh, wow!) · <code>curious</code>(호기심) · <code>explaining</code>(설명·정의) · <code>excited</code>(신남) · <code>sad</code>(슬픔·애도: mourn/grief) · <code>amazed</code>(감탄: 최상급·거대 수치) · <code>serious</code>(진지함).
           </li>
         </ul>
       </div>
     </div>
 
     <div class="card" style="margin-top:20px">
-      <h3>3. 2~3문장/장면 밀도 · 3×3 그리드(8+1 워터마크 0%) · Aside 6개 탭 순환 규칙 <span class="badge teal">필수 운영</span></h3>
+      <h3>3. Fact Tracker 전 공정 표준 제작 절차 (V2.0 확정) <span class="badge ok">공식 표준</span></h3>
       <ol class="clean">
-        <li><strong>전 본문 2~3문장마다 1장면 이미지 삽입:</strong> 웹페이지의 모든 텍스트(본문·설명·대사 포함)에서 <strong>2~3문장마다 1장면의 이미지</strong>가 교차 배치되도록 장면 매니페스트를 분할합니다.</li>
-        <li><strong>1:1 3×3 그리드 생성 + 9번째 칸 완전 공백(워터마크 격리):</strong> 본문 장면 이미지는 <strong>1:1 3×3 그리드(9칸)</strong>로 생성하며, <strong>1~8번 칸에만 실제 장면</strong>을 배치하고 <strong>9번째 칸(우측 하단)은 워터마크가 들어가는 영역이므로 완전히 비워 둡니다</strong>(순수 빈 종이/여백). 크롭 시 1~8번 칸만 추출하여 전권 워터마크 0%를 보장합니다.</li>
-        <li><strong>캐릭터 시트 단독 생성 예외 (Jack &amp; Annie):</strong> Jack과 Annie의 이미지 일관성을 위한 캐릭터 시트를 <strong>새로 생성해야 할 경우에는 3×3 그리드로 생성하지 않고 캐릭터 시트만 단독 컷으로 생성</strong>합니다. 이때도 Google Flow Aside 6개 탭 순환 생성 규칙(1생성마다 다음 탭 이동)은 그대로 준수합니다.</li>
-        <li><strong>Aside 6개 탭 선네이밍 고정:</strong> Aside 브라우저에서 Google Flow / 이미지 생성 탭 6개를 열고, 각 탭(프로젝트) 이름을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>(예: <code>01 MTH-FT03</code> ~ <code>06 MTH-FT03</code>)으로 먼저 고정합니다.</li>
-        <li><strong>1이미지(1그리드) = 1탭 엄격 순환(Round-Robin):</strong> 한 번의 생성 요청마다 <strong>이미지 1개(3×3 그리드 1장)만 생성</strong>하고, 생성 즉시 다음 번호 탭(<code>01 → 02 → 03 → 04 → 05 → 06 → 01</code>)으로 이동합니다. <strong>동일 탭 연속 생성 금지</strong>(계정별 쿼터 소진·429 차단 방지).</li>
-        <li><strong>발언 좌측 원형 아바타 아이콘 배치 (Jack &amp; Annie):</strong> 본문 삽화에는 Jack·Annie를 넣지 않고 100% 순수 National Geographic 실사 사진으로만 구성합니다. 대신 캐릭터 시트(<code>jack-sheet.webp</code>, <code>annie-sheet.webp</code>)에서 정면 얼굴만 크롭해 <code>256×256</code> WebP(<code>icon-jack.webp</code>, <code>icon-annie.webp</code>)로 저장하고, 모든 <code>.speech-transcript</code> 발언 좌측에 원형 프레임(<code>56×56px</code>, <code>border-radius: 50%</code>)으로 표시합니다.</li>
-        <li><strong>원본 해상도 보존 크롭 · 화질 최적화 표시 크기:</strong> 각 탭에서 생성된 3×3 그리드를 원본 해상도(<code>=s0</code>)로 저장한 뒤 1~8번 패널의 가로 해상도를 손실 없이 크롭(<code>~435×243px</code>, WebP quality 94)하고, 웹 뷰어 CSS에서는 업스케일 번짐이 없는 최적 크기(데스크톱 <code>max-width: 360px</code>, 모바일 <code>320px</code>)로 표시합니다.</li>
+        <li><strong>Stage 1 · 무손실 마스터 JSON:</strong> 외부 OCR 없이 Gemini 직접 시각 2-Pass로 전 페이지 전사, 스캔 역전 복원 후 마스터 JSON 확정.</li>
+        <li><strong>Stage 2 · 2~3문장 장면 분할(<code>scene_manifest.json</code>):</strong> 전 본문을 2~3문장 단위 장면으로 분할하고, 모든 장면은 <strong>100% 순수 NatGeo 실사</strong>로 프롬프트 편성.</li>
+        <li><strong>Stage 3 · Aside 6개 탭 선네이밍 &amp; 캐릭터 시트/감정 이모티콘 선확정:</strong> Aside Flow 6개 탭을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>으로 고정 → 필요 시 Jack/Annie 캐릭터 시트 단독 생성 → 시트를 Ingredients로 Jack·Annie 8대 감정 3×3(8+1) 그리드 2장 생성 후 16종 원형 아바타(<code>256×256</code> WebP) 크롭.</li>
+        <li><strong>Stage 4 · 본문 3×3(8+1) 그리드 6탭 순환 양산:</strong> 1생성(1그리드=8장면+9번 빈 칸 워터마크 격리)마다 다음 탭(<code>01 → 02 → … → 06 → 01</code>)으로 엄격 순환(지연·실패 시 다음 순번 탭 재시도).</li>
+        <li><strong>Stage 5 · 무손실 크롭 &amp; 삽화 우선 웹 빌드:</strong> 1~8번 패널의 원본 가로 해상도를 보존 크롭(<code>~435×243px</code>, WebP q94, 워터마크 0%) → <code>[삽화 먼저(max-width: 360px)] → [해당 본문]</code> + 좌측 원형 감정 아바타 발언 카드 + 클릭 어휘 + 팩트체크 각주로 <code>index.html</code> 빌드 → 무결성 QA(<code>missing=[]</code>, <code>bad_small=[]</code>) 후 GitHub Pages 공개 배포.</li>
       </ol>
     </div>
 
     <div class="card" style="margin-top:20px">
-      <h3>재사용 Magic Tree House Fact Tracker 프롬프트 템플릿 (3×3 8+1 그리드 · NatGeo 실사 + Jack &amp; Annie 고정)</h3>
-      <textarea id="mthFtPrompts" class="code-box tall" readonly>=== [0] 3×3 그리드 공통 프레임 (8장면 + 9번 우측 하단 워터마크 공백) ===
-A clean 1:1 3x3 grid of 9 equal square panels separated by crisp clean white gutters, ZERO text, ZERO captions, ZERO panel numbers, ZERO watermarks inside panels 1-8.
-Panel 1 (Top-Left): [Scene N+0 — 2~3 sentences]
-Panel 2 (Top-Center): [Scene N+1 — 2~3 sentences]
+      <h3>재사용 Magic Tree House Fact Tracker V2.0 공식 프롬프트 템플릿</h3>
+      <textarea id="mthFtPrompts" class="code-box tall" readonly>=== [1] 본문 장면 3×3 그리드 — 100% 순수 National Geographic 실사 (8장면 + 9번 공백) ===
+A clean 1:1 3x3 documentary photography grid of 9 equal panels separated by crisp clean white gutters. Panels 1-8 are 100% pure National Geographic magazine-grade 35mm editorial documentary photographs of [historical/scientific subject] with authentic archaeological/scientific realism, natural golden cinematic lighting, and rich real-world textures. STRICTLY ZERO modern children, ZERO characters named Jack or Annie, ZERO text, ZERO captions, ZERO speech bubbles, ZERO panel numbers, ZERO watermarks inside panels 1-8.
+
+Panel 1 (Top-Left): Pure National Geographic documentary photograph depicting [Scene N+0 — 2~3 sentences].
 ...
-Panel 8 (Bottom-Center): [Scene N+7 — 2~3 sentences]
-Panel 9 (Bottom-Right): Completely blank empty solid pure white margin square with zero drawings, zero photographs, zero borders, and zero marks (reserved exclusively to isolate the generator watermark).
+Panel 8 (Bottom-Center): Pure National Geographic documentary photograph depicting [Scene N+7 — 2~3 sentences].
+Panel 9 (Bottom-Right): Completely blank empty solid pure white margin square with zero photographs, zero drawings, zero borders, and zero marks.
 
-=== [1] non_character — National Geographic 다큐멘터리 실사 (최우선 기본 모드) ===
-PROMPT: National Geographic editorial documentary photograph of [specific historical, scientific, or natural subject — e.g., medieval European stone castle construction with masons, wooden cranes, and bustling courtyard in dramatic golden-hour sunlight / fossilized dinosaur skeleton in a museum or excavation site]. Shot on full-frame 35mm documentary camera, natural cinematic lighting, authentic historical/scientific accuracy, rich real-world textures (stone, weathered wood, iron, linen, soil, fossil grain), shallow depth of field, magazine-grade photorealism.
-NEGATIVE: No text, no captions, no labels, no watermark, no cartoon, no illustration, no watercolor, no 3D CGI look, no modern anachronisms.
+=== [2] Jack &amp; Annie 캐릭터 시트 — 단독 생성 예외 규칙 (레퍼런스 시트 첨부 · 비그리드) ===
+Photorealistic editorial character turnaround reference sheet of the exact same [8-year-old boy JACK (wavy brown hair, round thin dark glasses never missing) / 7-year-old girl ANNIE (shoulder-length wavy brown hair with soft bangs)] from the attached reference sheet, styled for [book expedition theme]. Clean 6-panel studio turnaround sheet on warm off-white backdrop (top row: full-body front/side/back; bottom row: 3 close-up expressions), natural daylight studio photography, zero watermarks.
 
-=== [2] magic_tree_house_character — Jack &amp; Annie 2인 고정 가이드/대사 컷 ===
-SCENE: Consistent children's storybook illustration of [Jack / Annie / Jack and Annie] from Magic Tree House [action &amp; props only if explicitly called for by the scene].
-CHARACTER CONSISTENCY:
-- Jack: same 8-year-old boy in every scene, short hair, round glasses (never missing), recognizable youthful face and child proportions. Match supplied Jack reference exactly. Backpack/notebook/pencil only where called for; never add to cropped headshots.
-- Annie: same 7-year-old girl in every scene, short dark hair with bangs (never alternate short hair and pigtails), recognizable youthful face and child proportions. Match supplied Annie reference exactly.
-ART STYLE: Consistent black-and-white children's storybook pen-and-ink illustration (clean fine outlines, gentle cross-hatching and stipple shading, white paper background) — or locked Fact Tracker house character sheet style matching the project's speech-transcript cards. Keep all speech text and labels out of the image; render text in HTML viewer.
-NEGATIVE: No photorealistic/live-action children, no adult proportions, no 3D render, no anime, no swapped Jack/Annie identities, no missing Jack glasses, no text, speech bubbles, letters, or watermarks.
-
-=== [3] mixed_composite — NatGeo 실사 배경/자료 + 고정 캐릭터 합성 ===
-SCENE: National Geographic documentary photograph of [real-world scientific/historical subject or exhibit], authentic lighting and rich photographic realism. Include [Jack / Annie] as consistent illustrated guide characters positioned cleanly in the foreground/margin with coherent scale.
-COMPOSITION: Render all architecture, artifacts, fossils, animals, and environments as authentic National Geographic photorealistic photography; keep Jack and Annie strictly matched to their locked character reference sheets. Never make the nonfiction subject cartoon; keep all captions and speech text out of the image.</textarea>
+=== [3] Jack / Annie 8대 감정 원형 이모티콘 3×3 그리드 (캐릭터 시트 첨부 · 9번 공백) ===
+A clean 1:1 3x3 character expression portrait grid of 9 equal panels separated by crisp clean white gutters, featuring ONLY head-and-shoulders close-up portraits of the exact same [JACK / ANNIE] from the attached reference sheet centered against a warm off-white studio background, designed as expressive circular-crop avatar emoticons. ZERO text, ZERO labels, ZERO watermarks inside panels 1-8.
+Panel 1: Happy (joyful smile) | Panel 2: Surprised (wide-eyed 'O' mouth) | Panel 3: Curious (tilted head, wondering) | Panel 4: Explaining (friendly smart smile) | Panel 5: Excited (enthusiastic grin) | Panel 6: Sad (gentle sympathetic empathy) | Panel 7: Amazed (awe-struck fascination) | Panel 8: Serious (focused scholarly gaze) | Panel 9: Completely blank solid pure white square.</textarea>
       <div class="btn-row">
-        <button class="primary" onclick="copyById('mthFtPrompts', 'stMth')">MTH Fact Tracker (NatGeo 실사 + 2인 고정) 프롬프트 복사</button>
-        <a href="https://kingspledu.github.io/knights-castles-fact-reader/" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:var(--teal)">Knights &amp; Castles 레퍼런스 웹 열기 ↗</a>
+        <button class="primary" onclick="copyById('mthFtPrompts', 'stMth')">Fact Tracker V2.0 공식 프롬프트 복사</button>
+        <a href="https://kingspledu.github.io/mummies-pyramids-fact-reader/" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:var(--teal)">공식 템플릿 Mummies &amp; Pyramids 열기 ↗</a>
         <span id="stMth" class="status"></span>
       </div>
     </div>

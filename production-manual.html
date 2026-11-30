@@ -789,10 +789,9 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
           <tr>
             <td><strong>화풍 · 이미지 기준</strong></td>
             <td>전 장면 단일 통일 화풍:<br>세피아 딥펜 + 투명 수채화 (Raina Telgemeier풍 코믹 연기)</td>
-            <td><strong>National Geographic 실사 중심 + 3대 카테고리 분리</strong>:<br>
-              ① <code>non_character</code> → <strong>National Geographic 다큐멘터리 실사 사진</strong> (<code>photorealistic</code>: 자연광·현장 고증·박물관/유적/생태 초고화질)<br>
-              ② <code>magic_tree_house_character</code> → <code>consistent_storybook_character</code> (잭·애니 2인 고정 가이드/대사 컷)<br>
-              ③ <code>mixed_composite</code> → <code>mixed_composite</code> (NatGeo 실사 배경/자료 + 고정 캐릭터 잭·애니 합성)
+            <td><strong>본문 삽화 = 100% 순수 National Geographic 실사 + 발언 좌측 원형 아바타 분리</strong>:<br>
+              ① <strong>본문 장면 삽화 (<code>scene_NNN.webp</code>)</strong> → <strong>100% 순수 National Geographic 다큐멘터리 실사 사진</strong> (본문 삽화 안에 Jack·Annie 캐릭터를 넣지 않음 — 일관성 이탈 방지 및 다큐멘터리 몰입감 극대화)<br>
+              ② <strong>Jack·Annie 발언 카드 (<code>.speech-transcript</code>)</strong> → 공식 캐릭터 시트(<code>jack-sheet.webp</code>, <code>annie-sheet.webp</code>)에서 얼굴만 크롭한 <strong>원형 프레임 아이콘(<code>icon-jack.webp</code>, <code>icon-annie.webp</code>, <code>56×56px</code>)</strong>을 각 아이들의 발언 좌측에 배치
             </td>
           </tr>
           <tr>
@@ -853,7 +852,8 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
         <li><strong>캐릭터 시트 단독 생성 예외 (Jack &amp; Annie):</strong> Jack과 Annie의 이미지 일관성을 위한 캐릭터 시트를 <strong>새로 생성해야 할 경우에는 3×3 그리드로 생성하지 않고 캐릭터 시트만 단독 컷으로 생성</strong>합니다. 이때도 Google Flow Aside 6개 탭 순환 생성 규칙(1생성마다 다음 탭 이동)은 그대로 준수합니다.</li>
         <li><strong>Aside 6개 탭 선네이밍 고정:</strong> Aside 브라우저에서 Google Flow / 이미지 생성 탭 6개를 열고, 각 탭(프로젝트) 이름을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>(예: <code>01 MTH-FT03</code> ~ <code>06 MTH-FT03</code>)으로 먼저 고정합니다.</li>
         <li><strong>1이미지(1그리드) = 1탭 엄격 순환(Round-Robin):</strong> 한 번의 생성 요청마다 <strong>이미지 1개(3×3 그리드 1장)만 생성</strong>하고, 생성 즉시 다음 번호 탭(<code>01 → 02 → 03 → 04 → 05 → 06 → 01</code>)으로 이동합니다. <strong>동일 탭 연속 생성 금지</strong>(계정별 쿼터 소진·429 차단 방지).</li>
-        <li><strong>원본 무손실 저장 · 자동 크롭 · 시각 QA:</strong> 각 탭에서 생성된 3×3 그리드를 원본 해상도(<code>=s0</code>)로 저장한 뒤 1~8번 패널만 크롭해 <code>reader/assets/&lt;id&gt;.webp</code>(quality 92)로 배치하고, 텍스트·워터마크·캐릭터(잭 안경·애니 앞머리) 이탈 여부를 검수합니다. 재생성이 필요하면 현재 탭이 아닌 <strong>다음 순번 탭</strong>에서 재실행합니다.</li>
+        <li><strong>발언 좌측 원형 아바타 아이콘 배치 (Jack &amp; Annie):</strong> 본문 삽화에는 Jack·Annie를 넣지 않고 100% 순수 National Geographic 실사 사진으로만 구성합니다. 대신 캐릭터 시트(<code>jack-sheet.webp</code>, <code>annie-sheet.webp</code>)에서 정면 얼굴만 크롭해 <code>256×256</code> WebP(<code>icon-jack.webp</code>, <code>icon-annie.webp</code>)로 저장하고, 모든 <code>.speech-transcript</code> 발언 좌측에 원형 프레임(<code>56×56px</code>, <code>border-radius: 50%</code>)으로 표시합니다.</li>
+        <li><strong>원본 해상도 보존 크롭 · 화질 최적화 표시 크기:</strong> 각 탭에서 생성된 3×3 그리드를 원본 해상도(<code>=s0</code>)로 저장한 뒤 1~8번 패널의 가로 해상도를 손실 없이 크롭(<code>~435×243px</code>, WebP quality 94)하고, 웹 뷰어 CSS에서는 업스케일 번짐이 없는 최적 크기(데스크톱 <code>max-width: 360px</code>, 모바일 <code>320px</code>)로 표시합니다.</li>
       </ol>
     </div>
 

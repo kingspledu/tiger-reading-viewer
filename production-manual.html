@@ -805,6 +805,11 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
             <td>전 장면 1:1 통일 (3×3 그리드 8컷 + 9번 빈 칸 워터마크 희생)</td>
             <td>레퍼런스 웹 기준 <code>1:1</code>(<code>410×410</code> 썸네일 + 클릭 시 원본 새 탭 확대) 또는 원서 목적별 가변 비율(<code>4:3</code>, <code>4:1</code>), 마스터 JSON <code>anchor</code>·<code>layout</code> 연동.</td>
           </tr>
+          <tr>
+            <td><strong>생성 방식 · 탭 순환</strong><br><span class="badge teal">필수 규칙</span></td>
+            <td>Google Flow 6계정 탭 순환 · 1그리드(8+1) 단위 생성</td>
+            <td><strong>Aside 6개 탭 네이밍 · 1이미지/탭 엄격 순환</strong>:<br>Aside 브라우저에서 6개 계정 탭을 <code>01 [BOOK]</code> ~ <code>06 [BOOK]</code>으로 네이밍 고정하고, <strong>이미지를 1개 생성할 때마다 반드시 다음 탭(<code>01 → 02 → 03 → 04 → 05 → 06 → 01</code>)으로 순환</strong>(동일 탭 연속 생성 금지 · 계정 쿼터 분산 및 안정적 양산).</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -838,6 +843,16 @@ gh api repos/kingspledu/tiger-reading-viewer/pages/builds/latest --jq "{status, 
           </li>
         </ul>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>3. Aside 6개 탭 네이밍 · 1이미지/탭 순환 생성 규칙 <span class="badge teal">필수 운영</span></h3>
+      <ol class="clean">
+        <li><strong>6개 계정 탭 선네이밍 고정:</strong> Aside 브라우저에서 Google Flow / 이미지 생성 탭 6개를 열고, 각 탭(또는 프로젝트) 이름을 <code>01 [BOOK]</code>, <code>02 [BOOK]</code>, <code>03 [BOOK]</code>, <code>04 [BOOK]</code>, <code>05 [BOOK]</code>, <code>06 [BOOK]</code>(예: <code>01 MTH-FT03</code> ~ <code>06 MTH-FT03</code>)으로 먼저 고정합니다.</li>
+        <li><strong>1이미지 = 1탭 엄격 순환(Round-Robin):</strong> 한 번의 생성 요청마다 <strong>이미지 1개만 생성</strong>하고, 생성 즉시 다음 번호 탭(<code>01 → 02 → 03 → 04 → 05 → 06 → 01</code>)으로 이동합니다. <strong>동일 탭 연속 생성 금지</strong>(계정별 쿼터 소진·429 차단 방지).</li>
+        <li><strong>원본 무손실 저장 &amp; WebP 변환:</strong> 각 탭에서 생성 완료된 이미지는 원본 해상도(<code>=s0</code> 등)로 다운로드해 <code>reader/assets/&lt;id&gt;.webp</code>(quality 92)로 저장하고, <code>image_plan.json</code>의 <code>status</code>와 <code>tab_slot</code>(<code>01</code>~<code>06</code>)을 기록합니다.</li>
+        <li><strong>시각 QA &amp; 실패 시 다음 탭 재시도:</strong> 생성된 이미지를 직접 열어 텍스트·워터마크·캐릭터(잭 안경·애니 앞머리) 이탈 여부를 검수하며, 재생성이 필요하면 현재 탭이 아닌 <strong>다음 순번 탭</strong>에서 1개만 재실행합니다.</li>
+      </ol>
     </div>
 
     <div class="card" style="margin-top:20px">
